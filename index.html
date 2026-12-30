@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<title>漫威爭鋒皮膚收藏追蹤器</title>
+<style>
+:root {
+  --bg: #0b0e14;
+  --surface: #121927;
+  --surface-2: #192234;
+  --surface-3: #0c1220;
+  --line: #2b3752;
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --text: #f2f5fc;
+  --muted: #9aa8c4;
+  --accent: #ffc247;
+  --accent-strong: #ffb020;
+  --accent-ink: #1a1200;
+  --danger: #ff7a7a;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+  line-height: 1.55;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% -8%, rgba(255, 194, 71, 0.18), transparent 42%),
+    radial-gradient(circle at 92% 4%, rgba(255, 194, 71, 0.08), transparent 38%),
+    radial-gradient(circle at 50% 110%, rgba(43, 55, 82, 0.5), transparent 55%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 26px);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+}
+
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Header */
+.app-header {
+  position: relative;
+  padding: 22px 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(25, 34, 52, 0.96), rgba(11, 14, 20, 0.78));
+  overflow: hidden;
+}
+
+.app-header::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -90px;
+  width: 240px;
+  height: 240px;
+  transform: rotate(24deg);
+  background: linear-gradient(135deg, rgba(255, 194, 71, 0.2), rgba(255, 194, 71, 0));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+  font-size: 1.35rem;
+  font-weight: 900;
+  background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  box-shadow: 0 10px 26px rgba(255, 194, 71, 0.25);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 2px 0 4px;
+  font-size: clamp(1.5rem, 5.4vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.stat-card {
+  position: relative;
+  min-height: 84px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(25, 34, 52, 0.95), rgba(15, 21, 34, 0.95));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.stat-card > strong {
+  color: var(--accent);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-wide {
+  grid-column: 1 / -1;
+}
+
+.stat-budget {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
+.budget-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 194, 71, 0.35);
+  background: rgba(255, 194, 71, 0.1);
+  color: #ffe4a8;
+  white-space: nowrap;
+}
+
+.budget-chip strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-note {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+/* Main layout */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(22, 30, 47, 0.92), rgba(14, 20, 33, 0.92));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  letter-spacing: 0.01em;
+}
+
+.panel-head p,
+.data-panel > p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* Budget */
+.budget-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #6f7f9f;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 194, 71, 0.18);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 122, 0.16) !important;
+}
+
+.budget-result {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.budget-summary {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.budget-summary.is-ok {
+  border-color: rgba(255, 194, 71, 0.45);
+  background: rgba(255, 194, 71, 0.1);
+  color: #ffe2a1;
+}
+
+.budget-summary.is-short {
+  border-color: rgba(255, 122, 122, 0.45);
+  background: rgba(255, 122, 122, 0.09);
+  color: #ffb8b8;
+}
+
+.budget-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.84rem;
+}
+
+.budget-line.is-ok {
+  border-left-color: var(--accent);
+}
+
+.budget-line.is-short {
+  border-left-color: var(--danger);
+}
+
+.budget-line.is-zero {
+  border-left-color: var(--line);
+}
+
+.budget-line-label {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.budget-line-detail {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line strong {
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-line.is-ok strong {
+  color: var(--accent);
+}
+
+.budget-line.is-short strong {
+  color: var(--danger);
+}
+
+.budget-line.is-zero strong {
+  color: var(--muted);
+}
+
+.budget-result .budget-note {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+/* Collection toolbar */
+.toolbar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.field-inline:last-child {
+  grid-column: 1 / -1;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0;
+  min-height: 44px;
+}
+
+#resultCount {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.btn:hover {
+  border-color: rgba(255, 194, 71, 0.6);
+  color: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--accent-ink);
+  font-weight: 850;
+  box-shadow: 0 8px 22px rgba(255, 194, 71, 0.22);
+}
+
+.btn-primary:hover {
+  border-color: transparent;
+  color: var(--accent-ink);
+  filter: brightness(1.05);
+}
+
+.btn-danger {
+  border-color: rgba(255, 122, 122, 0.45);
+  background: rgba(255, 122, 122, 0.08);
+  color: #ffadad;
+}
+
+.btn-danger:hover {
+  border-color: var(--danger);
+  color: #ffd0d0;
+}
+
+.btn-danger-solid {
+  border-color: transparent;
+  background: var(--danger);
+  color: #250606;
+  font-weight: 850;
+}
+
+.btn-danger-solid:hover {
+  border-color: transparent;
+  color: #250606;
+  filter: brightness(1.05);
+}
+
+.btn-small {
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 194, 71, 0.08);
+  border-color: rgba(255, 194, 71, 0.3);
+}
+
+/* Skin cards */
+.skin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.skin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 194, 71, 0.08), transparent 42%),
+    linear-gradient(160deg, #1a2438, #111827);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.skin-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 194, 71, 0.4);
+}
+
+.skin-card.status-dropped {
+  opacity: 0.72;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-heading {
+  min-width: 0;
+}
+
+.hero-name {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+}
+
+.skin-name {
+  margin: 3px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  font-weight: 750;
+  word-break: break-word;
+}
+
+.status-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dce5f7;
+  font-size: 0.76rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-badge.status-uncollected {
+  color: var(--muted);
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.load-more-row { text-align: center; margin-top: 16px; }
+.status-badge.status-owned {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: var(--accent-ink);
+}
+
+.status-badge.status-wanted {
+  border-color: rgba(255, 194, 71, 0.55);
+  background: rgba(255, 194, 71, 0.14);
+  color: var(--accent);
+}
+
+.status-badge.status-waiting {
+  border-style: dashed;
+  border-color: rgba(255, 194, 71, 0.45);
+  background: rgba(255, 255, 255, 0.03);
+  color: #e8edf8;
+}
+
+.status-badge.status-returning {
+  border-color: var(--accent);
+  background: rgba(255, 194, 71, 0.28);
+  color: #fff4d8;
+}
+
+.status-badge.status-free {
+  border-style: dotted;
+  border-color: var(--accent);
+  background: rgba(255, 194, 71, 0.08);
+  color: var(--accent);
+}
+
+.status-badge.status-dropped {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.card-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.card-facts > div {
+  min-width: 0;
+}
+
+.card-facts dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.card-facts dd {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  word-break: break-word;
+}
+
+.price-amount,
+.price-free {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-free {
+  color: var(--accent);
+}
+
+.ref-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 194, 71, 0.6);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  letter-spacing: 0;
+  line-height: 1;
+  font-size: 1rem;
+}
+
+.star {
+  color: #3a4660;
+}
+
+.star.on {
+  color: var(--accent);
+}
+
+.deadline {
+  font-variant-numeric: tabular-nums;
+}
+
+.deadline time {
+  font-weight: 650;
+}
+
+.deadline.expired time {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.days-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 0.71rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.days-badge.urgent {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 3px rgba(255, 194, 71, 0.18);
+}
+
+.days-badge.expired {
+  border-color: rgba(255, 122, 122, 0.5);
+  background: rgba(255, 122, 122, 0.1);
+  color: var(--danger);
+}
+
+.notes {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #c9d4ea;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.source-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.card-actions .btn {
+  flex: 1;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 34px 18px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.empty-mark {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 1.4rem;
+  border: 1px solid rgba(255, 194, 71, 0.45);
+  background: rgba(255, 194, 71, 0.08);
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.empty-state h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.empty-state p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.empty-state .btn {
+  margin-top: 14px;
+}
+
+/* Data management */
+.data-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.data-actions .btn {
+  flex: 1 1 150px;
+}
+
+footer.app-footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px 16px 28px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+/* Dialogs */
+dialog.modal {
+  width: min(92vw, 580px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+dialog.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.modal::backdrop {
+  background: rgba(4, 7, 12, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+dialog.modal-small {
+  width: min(90vw, 420px);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 0;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.icon-btn:hover {
+  border-color: rgba(255, 194, 71, 0.6);
+  color: var(--accent);
+}
+
+.modal-body {
+  min-height: 0;
+  padding: 14px 16px;
+  overflow-y: auto;
+}
+
+.modal-body > h2 {
+  margin: 2px 0 8px;
+  font-size: 1.08rem;
+}
+
+.modal-body > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.modal-foot {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.modal-foot .btn {
+  flex: 1;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 122, 122, 0.5);
+  border-radius: 11px;
+  background: rgba(255, 122, 122, 0.12);
+  color: #ffb9b9;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.form-field.span-2 {
+  grid-column: 1 / -1;
+}
+
+.form-field .req {
+  color: var(--accent);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 2px 0;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 100;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 194, 71, 0.7);
+  border-radius: 999px;
+  background: #1b253a;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.error {
+  border-color: rgba(255, 122, 122, 0.75);
+  color: #ffc2c2;
+}
+
+@media (min-width: 720px) {
+  .app-header {
+    padding: 28px 24px 24px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr 1fr 1.7fr;
+  }
+
+  .stat-wide {
+    grid-column: auto;
+  }
+
+  main {
+    padding: 22px 24px;
+    gap: 18px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .field-inline:last-child {
+    grid-column: auto;
+  }
+
+  .skin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modal-foot .btn {
+    flex: 0 1 auto;
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 380px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-field.span-2 {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .skin-card:hover {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="title-row">
+      <div class="brand-mark" aria-hidden="true">MR</div>
+      <div>
+        <p class="eyebrow">MARVEL RIVALS · SKIN COLLECTION</p>
+        <h1>漫威爭鋒皮膚收藏追蹤器</h1>
+        <p class="subtitle">全英雄傳奇（金）同史詩（紫）皮膚圖鑑，收藏、預算一站搞掂。</p>
+      </div>
+    </div>
+
+    <section class="stats" aria-label="收藏摘要">
+      <article class="stat-card">
+        <span class="stat-label">已擁有數量</span>
+        <strong id="statOwned">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">想要數量</span>
+        <strong id="statWanted">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">等返場數量</span>
+        <strong id="statWait">0</strong>
+      </article>
+      <article class="stat-card stat-wide">
+        <span class="stat-label">想要清單預算總額</span>
+        <div id="statBudget" class="stat-budget"></div>
+      </article>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="panel budget-panel" aria-labelledby="budgetTitle">
+    <div class="panel-head">
+      <h2 id="budgetTitle">預算小幫手</h2>
+      <p>入你而家有幾多星際幣同藍幣，即刻睇下想要清單買唔買得起。想要清單包括：想要、等返場、返場中、免費可領。</p>
+    </div>
+    <div class="budget-inputs">
+      <label class="field">
+        <span>現有星際幣</span>
+        <input id="balanceCredits" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </label>
+      <label class="field">
+        <span>現有藍幣</span>
+        <input id="balanceBlue" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </label>
+    </div>
+    <div id="budgetResult" class="budget-result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel collection-panel" aria-labelledby="collectionTitle">
+    <div class="toolbar-head">
+      <h2 id="collectionTitle">皮膚收藏</h2>
+      <button id="addBtn" class="btn btn-primary" type="button">＋ 新增皮膚</button>
+    </div>
+
+    <div class="toolbar">
+      <div>
+        <label for="searchInput" class="sr-only">搜尋英雄或皮膚名稱</label>
+        <input id="searchInput" type="search" placeholder="搜尋英雄或皮膚名稱…" autocomplete="off">
+      </div>
+      <div class="filter-grid">
+        <label class="field-inline">
+          <span>狀態</span>
+          <select id="statusFilter">
+            <option value="">全部狀態</option>
+            <option value="未收藏">未收藏</option>
+            <option value="已擁有">已擁有</option>
+            <option value="想要">想要</option>
+            <option value="等返場">等返場</option>
+            <option value="返場中">返場中</option>
+            <option value="免費可領">免費可領</option>
+            <option value="已放棄">已放棄</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span>英雄</span>
+          <select id="heroFilter">
+            <option value="">全部英雄</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span>稀有度</span>
+          <select id="rarityFilter">
+            <option value="">全部稀有度</option>
+            <option value="傳奇">傳奇（金皮）</option>
+            <option value="史詩">史詩（紫皮）</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span>排序</span>
+          <select id="sortSelect">
+            <option value="default">預設次序</option>
+            <option value="priority">優先度（高至低）</option>
+            <option value="deadline">截止日期（近至遠）</option>
+            <option value="price-desc">價格（高至低）</option>
+            <option value="price-asc">價格（低至高）</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="list-meta">
+      <span id="resultCount" aria-live="polite">顯示 0 / 0 件</span>
+      <button id="clearFiltersBtn" class="btn btn-small btn-ghost" type="button" hidden>清除篩選</button>
+    </div>
+
+    <div id="skinList" class="skin-grid"></div>
+    <div class="load-more-row">
+      <button id="loadMoreBtn" class="btn" type="button" hidden>顯示更多</button>
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-mark" aria-hidden="true">✦</div>
+      <h3 id="emptyTitle">未有皮膚記錄</h3>
+      <p id="emptyText">做好準備未？撳「新增皮膚」記低你第一套心水造型啦。</p>
+      <button id="emptyClearBtn" class="btn btn-small" type="button" hidden>清除篩選</button>
+    </div>
+  </section>
+
+  <section class="panel data-panel" aria-labelledby="dataTitle">
+    <div>
+      <h2 id="dataTitle">資料管理</h2>
+      <p>所有資料只儲存喺呢部裝置嘅瀏覽器入面，唔會上網。記得定期匯出備份，換機或者清快取都唔怕唔見。</p>
+    </div>
+    <div class="data-actions">
+      <button id="exportBtn" class="btn" type="button">匯出 JSON</button>
+      <button id="importBtn" class="btn" type="button">匯入 JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button id="resetBtn" class="btn btn-danger" type="button">重設為預設資料</button>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  純離線單檔小工具 · 所有資料只留喺你部機嘅瀏覽器 · 無任何外部資源
+</footer>
+
+<dialog id="entryDialog" class="modal" aria-labelledby="entryDialogTitle">
+  <form id="entryForm" class="modal-form" novalidate>
+    <div class="modal-head">
+      <h2 id="entryDialogTitle">新增皮膚</h2>
+      <button id="closeEntryBtn" class="icon-btn" type="button" aria-label="關閉表單">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <div class="form-grid">
+        <label class="form-field span-2">
+          <span>英雄 <span class="req" aria-hidden="true">*</span></span>
+          <input id="fieldHero" type="text" maxlength="100" autocomplete="off" placeholder="例如：雷光眼 Cyclops">
+        </label>
+        <label class="form-field span-2">
+          <span>皮膚名稱 <span class="req" aria-hidden="true">*</span></span>
+          <input id="fieldSkin" type="text" maxlength="140" autocomplete="off" placeholder="例如：束光紳士 Elegant Eye">
+        </label>
+        <label class="form-field">
+          <span>狀態</span>
+          <select id="fieldStatus">
+            <option value="未收藏">未收藏</option>
+            <option value="想要">想要</option>
+            <option value="等返場">等返場</option>
+            <option value="返場中">返場中</option>
+            <option value="免費可領">免費可領</option>
+            <option value="已擁有">已擁有</option>
+            <option value="已放棄">已放棄</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>稀有度</span>
+          <input id="fieldRarity" type="text" maxlength="60" list="rarityList" autocomplete="off" placeholder="例如：傳奇">
+        </label>
+        <label class="form-field">
+          <span>價格</span>
+          <input id="fieldPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="選填，例如 2000">
+        </label>
+        <label class="form-field">
+          <span>貨幣</span>
+          <select id="fieldCurrency">
+            <option value="星際幣">星際幣</option>
+            <option value="藍幣">藍幣</option>
+            <option value="人民幣">人民幣</option>
+            <option value="免費">免費</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>截止日期</span>
+          <input id="fieldDeadline" type="date">
+        </label>
+        <label class="form-field">
+          <span>優先度</span>
+          <select id="fieldPriority">
+            <option value="5">5 ★ 最高</option>
+            <option value="4">4 ★ 高</option>
+            <option value="3" selected>3 ★ 中等</option>
+            <option value="2">2 ★ 低</option>
+            <option value="1">1 ★ 最低</option>
+          </select>
+        </label>
+        <label class="form-field span-2">
+          <span>備註</span>
+          <textarea id="fieldNotes" rows="3" maxlength="1000" placeholder="例如：返場價格未必一樣、留意官方消息…"></textarea>
+        </label>
+        <label class="form-field span-2">
+          <span>來源連結（選填）</span>
+          <input id="fieldSource" type="text" inputmode="url" autocomplete="off" placeholder="貼上官方公告或商店連結">
+        </label>
+        <div class="form-field span-2">
+          <label class="checkbox-field" for="fieldReference">
+            <input id="fieldReference" type="checkbox">
+            <span>呢個價格只係參考價（未確定實際售價）</span>
+          </label>
+        </div>
+      </div>
+      <datalist id="rarityList">
+        <option value="傳奇"></option>
+        <option value="神話"></option>
+        <option value="史詩"></option>
+        <option value="稀有"></option>
+        <option value="普通"></option>
+        <option value="活動限定"></option>
+      </datalist>
+    </div>
+    <div class="modal-foot">
+      <button id="cancelEntryBtn" class="btn" type="button">取消</button>
+      <button id="submitEntryBtn" class="btn btn-primary" type="submit">新增皮膚</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="modal modal-small" aria-labelledby="confirmTitle">
+  <div class="modal-body">
+    <h2 id="confirmTitle">確認操作</h2>
+    <p id="confirmMessage"></p>
+  </div>
+  <div class="modal-foot">
+    <button id="confirmCancelBtn" class="btn" type="button">取消</button>
+    <button id="confirmOkBtn" class="btn btn-danger-solid" type="button">確定</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'marvel-rivals-skin-tracker-v1';
+  // Bump SEED_VERSION whenever seedEntries() changes with new skin news.
+  // On load, a newer seed version merges into saved data: new seed entries
+  // are added and news fields refresh, while the user's own entries,
+  // balances, deleted seeds, and 已擁有/已放棄 statuses are preserved.
+  var SEED_VERSION = 4;
+  var STATUSES = ['未收藏', '已擁有', '想要', '等返場', '返場中', '免費可領', '已放棄'];
+  var CURRENCIES = ['星際幣', '藍幣', '人民幣', '免費'];
+  var BUDGET_STATUSES = ['想要', '等返場', '返場中', '免費可領'];
+  var STATUS_CLASS = {
+    '未收藏': 'uncollected',
+    '已擁有': 'owned',
+    '想要': 'wanted',
+    '等返場': 'waiting',
+    '返場中': 'returning',
+    '免費可領': 'free',
+    '已放棄': 'dropped'
+  };
+  var numberFormatter = new Intl.NumberFormat('zh-HK', { maximumFractionDigits: 2 });
+
+  var entries = [];
+  var balances = { credits: 0, blue: 0 };
+  var deletedSeedIds = [];
+  var visibleLimit = 120;
+  var editingId = null;
+  var confirmResolver = null;
+  var toastTimer = null;
+  var storageWarned = false;
+
+  var el = {
+    statOwned: document.getElementById('statOwned'),
+    statWanted: document.getElementById('statWanted'),
+    statWait: document.getElementById('statWait'),
+    statBudget: document.getElementById('statBudget'),
+    balanceCredits: document.getElementById('balanceCredits'),
+    balanceBlue: document.getElementById('balanceBlue'),
+    budgetResult: document.getElementById('budgetResult'),
+    searchInput: document.getElementById('searchInput'),
+    statusFilter: document.getElementById('statusFilter'),
+    heroFilter: document.getElementById('heroFilter'),
+    rarityFilter: document.getElementById('rarityFilter'),
+    loadMoreBtn: document.getElementById('loadMoreBtn'),
+    sortSelect: document.getElementById('sortSelect'),
+    resultCount: document.getElementById('resultCount'),
+    clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+    skinList: document.getElementById('skinList'),
+    emptyState: document.getElementById('emptyState'),
+    emptyTitle: document.getElementById('emptyTitle'),
+    emptyText: document.getElementById('emptyText'),
+    emptyClearBtn: document.getElementById('emptyClearBtn'),
+    addBtn: document.getElementById('addBtn'),
+    exportBtn: document.getElementById('exportBtn'),
+    importBtn: document.getElementById('importBtn'),
+    importFile: document.getElementById('importFile'),
+    resetBtn: document.getElementById('resetBtn'),
+    entryDialog: document.getElementById('entryDialog'),
+    entryDialogTitle: document.getElementById('entryDialogTitle'),
+    entryForm: document.getElementById('entryForm'),
+    formError: document.getElementById('formError'),
+    fieldHero: document.getElementById('fieldHero'),
+    fieldSkin: document.getElementById('fieldSkin'),
+    fieldStatus: document.getElementById('fieldStatus'),
+    fieldRarity: document.getElementById('fieldRarity'),
+    fieldPrice: document.getElementById('fieldPrice'),
+    fieldCurrency: document.getElementById('fieldCurrency'),
+    fieldDeadline: document.getElementById('fieldDeadline'),
+    fieldPriority: document.getElementById('fieldPriority'),
+    fieldNotes: document.getElementById('fieldNotes'),
+    fieldSource: document.getElementById('fieldSource'),
+    fieldReference: document.getElementById('fieldReference'),
+    closeEntryBtn: document.getElementById('closeEntryBtn'),
+    cancelEntryBtn: document.getElementById('cancelEntryBtn'),
+    submitEntryBtn: document.getElementById('submitEntryBtn'),
+    confirmDialog: document.getElementById('confirmDialog'),
+    confirmTitle: document.getElementById('confirmTitle'),
+    confirmMessage: document.getElementById('confirmMessage'),
+    confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+    confirmOkBtn: document.getElementById('confirmOkBtn'),
+    toast: document.getElementById('toast')
+  };
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function makeId() {
+    return 'skin-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+  }
+
+  function formatNumber(n) {
+    return numberFormatter.format(n);
+  }
+
+  function clampInt(value, min, max, fallback) {
+    var n = parseInt(value, 10);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  function isRealDate(str) {
+    if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+    var parts = str.split('-').map(Number);
+    var y = parts[0], m = parts[1], d = parts[2];
+    if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function daysUntil(deadline) {
+    var parts = deadline.split('-').map(Number);
+    var y = parts[0], m = parts[1], d = parts[2];
+    var now = new Date();
+    var todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var targetUtc = Date.UTC(y, m - 1, d);
+    return Math.round((targetUtc - todayUtc) / 86400000);
+  }
+
+  function formatDate(deadline) {
+    var parts = deadline.split('-').map(Number);
+    return parts[0] + '年' + parts[1] + '月' + parts[2] + '日';
+  }
+
+  function parseHttpUrl(value) {
+    var trimmed = String(value == null ? '' : value).trim();
+    if (!trimmed) return null;
+    try {
+      var url = new URL(trimmed);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url;
+    } catch (err) {
+      return null;
+    }
+    return null;
+  }
+
+  function safeHttpUrl(value) {
+    var parsed = parseHttpUrl(value);
+    return parsed ? parsed.href : '';
+  }
+
+  function normalizeBalances(raw) {
+    var out = { credits: 0, blue: 0 };
+    if (raw && typeof raw === 'object') {
+      var c = Number(raw.credits);
+      var b = Number(raw.blue);
+      if (Number.isFinite(c) && c >= 0) out.credits = c;
+      if (Number.isFinite(b) && b >= 0) out.blue = b;
+    }
+    return out;
+  }
+
+  function normalizeEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var hero = typeof raw.hero === 'string' ? raw.hero.trim().slice(0, 100) : '';
+    var skin = typeof raw.skin === 'string' ? raw.skin.trim().slice(0, 140) : '';
+    if (!hero || !skin) return null;
+    var status = STATUSES.indexOf(raw.status) !== -1 ? raw.status : '想要';
+    var currency = CURRENCIES.indexOf(raw.currency) !== -1 ? raw.currency : '星際幣';
+    var price = null;
+    if (currency !== '免費' && raw.price !== null && raw.price !== undefined && raw.price !== '') {
+      var n = Number(raw.price);
+      if (Number.isFinite(n) && n >= 0) price = n;
+    }
+    var deadline = '';
+    if (typeof raw.deadline === 'string' && isRealDate(raw.deadline)) deadline = raw.deadline;
+    var priority = clampInt(raw.priority, 1, 5, 3);
+    var notes = typeof raw.notes === 'string' ? raw.notes.slice(0, 1000) : '';
+    var sourceUrl = typeof raw.sourceUrl === 'string' ? safeHttpUrl(raw.sourceUrl) : '';
+    var rarity = typeof raw.rarity === 'string' ? raw.rarity.trim().slice(0, 60) : '';
+    var referencePrice = currency !== '免費' && Boolean(raw.referencePrice);
+    var id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim().slice(0, 80) : makeId();
+    return {
+      id: id,
+      hero: hero,
+      skin: skin,
+      status: status,
+      rarity: rarity,
+      price: price,
+      currency: currency,
+      referencePrice: referencePrice,
+      deadline: deadline,
+      priority: priority,
+      notes: notes,
+      sourceUrl: sourceUrl
+    };
+  }
+
+  function normalizeEntries(rawList) {
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < rawList.length; i++) {
+      var entry = normalizeEntry(rawList[i]);
+      if (!entry) continue;
+      if (seen[entry.id]) entry.id = makeId();
+      seen[entry.id] = true;
+      out.push(entry);
+    }
+    return out;
+  }
+
+  // Full Legendary （金皮） + Epic （紫皮） catalog, data as of 2026-12-30.
+  // Each row: [rarity, hero, skin, reference price in Units or null, note]
+  var CATALOG = [
+    ["傳奇", "紅兜帽 The Hood", "星界湮滅 Astral Oblivion", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "李千歡 Jubilee", "雪夜煙火 Snowy Sparkler", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "李千歡 Jubilee", "吸血鬼睡衣 Vampy Jammies", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雷光眼 Cyclops", "束光紳士 Elegant Eye", 2000, "第九賽季皮膚，返場價格未必一樣，單套參考價 2000、同捆包 2200。"],
+    ["傳奇", "惡魔恐龍 Devil Dinosaur", "恐龍傑夫 Jeff the Dinosaur", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "惡魔恐龍 Devil Dinosaur", "骷髏恐龍 Skele-Saurus", 5400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑貓 Black Cat", "海岸貓 Coastal Cat", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑貓 Black Cat", "致命織者 Fatal Weaver", 5400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑貓 Black Cat", "鬼牌 Wild Card", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "白狐 White Fox", "海岸九尾狐 Coastal Kumiho", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "白狐 White Fox", "宇宙九尾狐 Cosmic Kumiho", null, "第 10 賽季戰令（豪華版）"],
+    ["傳奇", "白狐 White Fox", "翡翠女皇 Jade Majesty", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "艾爾莎·血石 Elsa Bloodstone", "血腥管家 Bloody Butler", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "艾爾莎·血石 Elsa Bloodstone", "原始掠食者 Primal Predator", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "死侍 Deadpool", "死侍木乃伊 Dead Mummy", null, "第 9 賽季戰令（豪華版）"],
+    ["傳奇", "死侍 Deadpool", "女僕死侍 Maid-Pool", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "死侍 Deadpool", "竊時者 Moment Stealer", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "死侍 Deadpool", "護士死侍 Nurse-Pool", 2000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "小淘氣 Rogue", "鈴聲麗人 Jingle Belle", 7600, "參考價（同捆包價可能不同）"],
+    ["傳奇", "小淘氣 Rogue", "X夫人 Mrs. X", 3000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "小淘氣 Rogue", "突襲首領 Raider Prime", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "小淘氣 Rogue", "甜睡糖 Slumber Sugah", null, ""],
+    ["傳奇", "小淘氣 Rogue", "星光叛逆者 Starlit Rebel", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "牌皇 Gambit", "X先生 Mr. X", 3000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "牌皇 Gambit", "全能男僕 Versatile Valet", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "夜魔俠 Daredevil", "夜魔龍 Dare-Dragon", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "夜魔俠 Daredevil", "聲納救星 Sonar Savior", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "安吉拉 Angela", "斯庫爾德2099 Skuld 2099", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "刀鋒戰士 Blade", "極性鋒刃 Polarity Edge", null, "1 皮膚幣兌換"],
+    ["傳奇", "鳳凰女 Phoenix", "混沌鳳凰 Chaos Phoenix", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鳳凰女 Phoenix", "宇宙火花 Cosmic Spark", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鳳凰女 Phoenix", "冰鳳凰 Ice Phoenix", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "白皇后 Emma Frost", "閃耀女神 Glittering Goddess", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "白皇后 Emma Frost", "地獄火協議 Hellfire Protocol", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "白皇后 Emma Frost", "冬之王座 Seat of Winter", null, "第 11 賽季戰令（豪華版）"],
+    ["傳奇", "白皇后 Emma Frost", "白浪女王 White Wave Queen", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "奧創 Ultron", "機械舞王 B-Boy Prime", 5000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "霹靂火 Human Torch", "熔時厲火 Chronal Flare", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "石頭人 The Thing", "恐懼本源 Fear Itself", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "神奇先生 Mister Fantastic", "惡意先生 Mr. Malignance", 2000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "神奇先生 Mister Fantastic", "神奇人生 The Life Fantastic", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "摩登藍調 Azure Shade", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "巴克斯特佳人 Baxter Building Beauty", 2000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "消失的甜點 Disappearing Dessert", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "稜鏡巡遊 Prism Parade", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "瑞安·蘭道：辯論家 Riann Landau: the Debater", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "神奇人生 The Life Fantastic", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "隱形女 Invisible Woman", "無形織者 Unseen Weaver", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鐵拳 Iron Fist", "狂流 Furious Flow", 5400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鐵拳 Iron Fist", "獅王之瞳 Lion's Gaze", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "金剛狼 Wolverine", "血色狂戰士 Blood Berserker", null, "第 1 賽季戰令（豪華版）"],
+    ["傳奇", "靈蝶 Psylocke", "微風彩蝶 Breezy Butterfly", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "靈蝶 Psylocke", "高橋蝶子：天才 Chouko Takahashi: the Prodigy", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "靈蝶 Psylocke", "大膽大福 Daring Daifuku", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "靈蝶 Psylocke", "瞬逝彩蝶 Fleeting Butterfly", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "靈蝶 Psylocke", "標本彩蝶 Pinned Butterfly", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "靈蝶 Psylocke", "迷幻脈衝 Psychedelic Pulse", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "商務鯊魚 Business Shark", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "惡魔陸鯊 Devil Landshark", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "吞噬雙煞 Devouring Duo", null, "第 3 賽季戰令（豪華版）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "鴨鴨守護者 Duck Defender", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "南瓜傑夫 Jeff O'lantern", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "菜鳥咬咬鯊 Noob Nibbler", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "陸行鯊杰夫 Jeff", "陽光陸鯊 Sunshine Land Shark", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "亞當術士 Adam Warlock", "宇宙術士 Cosmic Warlock", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "納摩 Namor", "海怪之王 Monstro King", null, "第 5 賽季戰令（豪華版）"],
+    ["傳奇", "納摩 Namor", "幻影潮汐 Phantom Tide", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "星爵 Star-Lord", "星際胡桃夾 Starcracker", 3800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "潘妮·帕克 Peni Parker", "荒原搖籃曲 Badlands Lullaby", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "潘妮·帕克 Peni Parker", "花漾驚魂 Floral Frights", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "潘妮·帕克 Peni Parker", "潘妮·帕克：新鮮人 Peni Parker: the Freshman", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "潘妮·帕克 Peni Parker", "雪地蜘蛛 Snow-SP//DR", 3800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "冬日戰士 Winter Soldier", "天神戰士 Celestial Soldier", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "冬日戰士 Winter Soldier", "極性戰士 Polarity Soldier", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "冬日戰士 Winter Soldier", "星光槍手 Starlit Gunslinger", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雷神 Thor", "放克雷霆 Boogie Bolt", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雷神 Thor", "威嚴戰袍 Majestic Raiment", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雷神 Thor", "雷神奇俠4：愛與雷霆 Thor: Love and Thunder", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "混沌織者 Chaos Weaver", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "不朽君主 Immortal Sovereign", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "鳳凰混沌 Phoenix Chaos", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "海濱女巫 Seaside Sorceress", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "扭曲咒術師 Twisted Conjurer", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "緋紅女巫 Scarlet Witch", "邪眼女巫 Witch of the Evil Eye", null, "第 5 賽季戰令（豪華版）"],
+    ["傳奇", "萬磁王 Magneto", "二元之劍 Binary Sword", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "萬磁王 Magneto", "睡眠大師 Master of Slumber", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "蜘蛛俠 Spider-Man", "彼得·帕克：攝影師 Peter Parker: the Photographer", 3300, "參考價（同捆包價可能不同）"],
+    ["傳奇", "蜘蛛俠 Spider-Man", "蜘蛛俠：不戰無歸 Spider-Man: No Way Home", 2600, "參考價（同捆包價可能不同）"],
+    ["傳奇", "蜘蛛俠 Spider-Man", "蜘蛛鬼 Spider-Oni", null, "第 2 賽季戰令（豪華版）"],
+    ["傳奇", "蜘蛛俠 Spider-Man", "龐克蜘蛛2099 Spider-Punk 2099", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "蜘蛛俠 Spider-Man", "神選蜘蛛俠 Worthy Spider-Man", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "毒液 Venom", "軟糖驚喜 Gummy Surprise", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "毒液 Venom", "重生黑衣之王 Reborn King in Black", null, ""],
+    ["傳奇", "毒液 Venom", "冰雪共生體 Snow Symbiote", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "毒液 Venom", "宇宙海盜 Space Corsair", null, "第 6 賽季戰令（豪華版）"],
+    ["傳奇", "鋼鐵俠 Iron Man", "復仇者聯盟：終局之戰 Avengers: Endgame", 2600, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鋼鐵俠 Iron Man", "大人物 Big Shot", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鋼鐵俠 Iron Man", "極端共生戰甲 Extrembiote Armor", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鋼鐵俠 Iron Man", "鋼鐵水手 Iron Mariner", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鋼鐵俠 Iron Man", "鋼鐵武士 Iron Samurai", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑寡婦 Black Widow", "深海刺客 Aquatic Assassin", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑寡婦 Black Widow", "霜寒精靈 Frostbite Fairy", 7600, "參考價（同捆包價可能不同）"],
+    ["傳奇", "松鼠女 Squirrel Girl", "共生體松鼠 Symbiote Squirrel", null, "第 3 賽季戰令（豪華版）"],
+    ["傳奇", "松鼠女 Squirrel Girl", "閃亮尾巴 Tinsel Tail", null, ""],
+    ["傳奇", "松鼠女 Squirrel Girl", "渦輪尾風 Turbo Tailwind", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "深淵微光 Abyssal Glow", null, "第 4 賽季戰令（豪華版）"],
+    ["傳奇", "雪月 Luna Snow", "櫻桃甜心 Cherry Delight", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "清涼夏日 Cool Summer", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "迪斯可泡泡 Disco Pop", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "明月露娜 Lunar Luna", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "未來2099 Mirae 2099", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "雪月 Luna Snow", "音速先鋒 Sonic Trailblazer", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "月光騎士 Moon Knight", "月神將軍 Lunar General", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "月光騎士 Moon Knight", "月光騎士機甲 Moon Knight Mech", null, "第 4 賽季戰令（豪華版）"],
+    ["傳奇", "月光騎士 Moon Knight", "風流史貝特 Suave Spector", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "紫晶魔姬 Amethyst Abyss", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "地獄偶像 Infernal Idol", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "冥界貴族 Netherworld Noble", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "千禧新力 New Millenia Might", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "龐克之子 Punkchild", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "靈魂衝浪者 Soul Surfer", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "秘客 Magik", "無魂之劍 Soulless Sword", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "格魯特 Groot", "機械花神 Mecha-Flora", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "格魯特 Groot", "世界樹格魯特 Yggroot", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "黑豹 Black Panther", "達米薩·薩爾基 Damisa-Sarki", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "海岸情侶 Coastal Couple", 2000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "舞伴 Dance Partner", null, "第 2 賽季戰令（豪華版）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "無畏雙人組 Daring Duo", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "夢幻雙人組 Dreamy Duo", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "鎏金瑪瑙 Gilded Agate", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "冰上雙人舞 Ice Pas De Deux", 3100, "參考價（同捆包價可能不同）"],
+    ["傳奇", "斗篷與匕首 Cloak & Dagger", "極性羈絆 Polarity Bond", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "海拉 Hela", "孔蘇伴侶 Consort of Khonshu", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "海拉 Hela", "海倫·安格博達：叛逆者 Helen Angerboda: the Rebel", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "海拉 Hela", "黑衣女王 Queen in Black", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "海拉 Hela", "冷峻女士 The Grim Lady", 2500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "火箭浣熊 Rocket Raccoon", "復古火箭手 Retro Rocketeer", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "火箭浣熊 Rocket Raccoon", "陽光浣熊 Sunshine Raccoon", 3000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "美國隊長 Captain America", "星界神盾 Astral Aegis", null, "第 10 賽季戰令（豪華版）"],
+    ["傳奇", "美國隊長 Captain America", "復仇者聯盟：末日之戰 Avengers: Doomsday", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "美國隊長 Captain America", "復仇者聯盟3：無限之戰 Avengers: Infinity War", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "美國隊長 Captain America", "布雷特·亨德里克：明星 Brett Hendrick: the Star", 3500, "參考價（同捆包價可能不同）"],
+    ["傳奇", "美國隊長 Captain America", "美國狼 Capwolf", null, ""],
+    ["傳奇", "鷹眼 Hawkeye", "貝德史岱之光 Bed-Stuy's Best", 3400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "鷹眼 Hawkeye", "浪人 Ronin", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "螳螂女 Mantis", "時序諧律 Chronal Harmony", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "螳螂女 Mantis", "星際之翼 Galactic Wings", null, "第 0 賽季戰令（豪華版）"],
+    ["傳奇", "螳螂女 Mantis", "晨露 Morning Dew", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "螳螂女 Mantis", "海洋諧律 Oceanic Harmony", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "奇異博士 Doctor Strange", "布利克街闊步 Bleeker Street Strut", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "奇異博士 Doctor Strange", "奇異博士2：失控多重宇宙 Doctor Strange in the Multiverse of Madness", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "奇異博士 Doctor Strange", "航海秘術師 Nautical Mystic", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "奇異博士 Doctor Strange", "不朽術士 Sorcerer Immortal", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "洛基 Loki", "全能屠夫 All-Butcher", null, "第 1 賽季戰令（豪華版）"],
+    ["傳奇", "洛基 Loki", "嫉妒翡翠 Envious Emerald", 5400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "洛基 Loki", "女洛基 Lady Loki", 3300, "參考價（同捆包價可能不同）"],
+    ["傳奇", "洛基 Loki", "海濱海妖 Seaside Siren", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "洛基 Loki", "真·欺詐師 Shin Sagi-Shi", 2800, "參考價（同捆包價可能不同）"],
+    ["傳奇", "暴風女 Storm", "雷電女神 Goddess of Thunder", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "暴風女 Storm", "漫威東京：格鬥之魂 Marvel Tōkon: Fighting Souls", 6000, "參考價（同捆包價可能不同）"],
+    ["傳奇", "暴風女 Storm", "霽藍風暴 Sapphire Storm", 2400, "參考價（同捆包價可能不同）"],
+    ["傳奇", "懲罰者 The Punisher", "碧水軍械 Aqua Arsenal", 3200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "懲罰者 The Punisher", "彈丸浪人 Dangan Ronin", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "綠巨人 Hulk", "綠色傷疤 Green Scar", 2400, "參考價（同捆包價可能不同）"],
+    ["史詩", "德古拉 Dracula", "詛咒之主 Lord of the Damned", 7600, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜行者 Nightcrawler", "復仇者聯盟：末日之戰 Avengers: Doomsday", null, ""],
+    ["史詩", "夜行者 Nightcrawler", "堅毅劍客 Steadfast Swordsman", 6000, "參考價（同捆包價可能不同）"],
+    ["史詩", "屠神者格爾 Gorr", "神聖毀滅者 Divine Destroyer", 6000, "參考價（同捆包價可能不同）"],
+    ["史詩", "屠神者格爾 Gorr", "節日驚魂 Holiday Horror", null, ""],
+    ["史詩", "紅兜帽 The Hood", "罪惡停電 Sinful Blackout", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "李千歡 Jubilee", "午夜變種人 Midnight Mutant", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷光眼 Cyclops", "復仇者聯盟：末日之戰 Avengers: Doomsday", null, ""],
+    ["史詩", "雷光眼 Cyclops", "鳳凰雷光眼 Phoenix Cyclops", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷光眼 Cyclops", "武器M Weapon M", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "惡魔恐龍 Devil Dinosaur", "時序戰甲 Chrono-Armor", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑貓 Black Cat", "都市掠食者 Urban Predator", 3300, "參考價（同捆包價可能不同）"],
+    ["史詩", "白狐 White Fox", "尹智友：領袖 Yoon Ji-Woo: the Leader", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "艾爾莎·血石 Elsa Bloodstone", "哥德女獵手 Gothic Huntress", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "艾爾莎·血石 Elsa Bloodstone", "紅寶石光輝 Ruby Radiance", null, ""],
+    ["史詩", "艾爾莎·血石 Elsa Bloodstone", "新鮮血液 Young Blood", 1900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "100 Thieves", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "死侍隊長 Captain Pool", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Flyquest", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Gen.G", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "液態堡壘 Liquid Citadel", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "怪物之王 Monster King", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "NAVI", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "NRG Shock", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Reject", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Sentinels", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Spacestation Gaming", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Team Heretics", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "TSM", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "死侍 Deadpool", "Virtus.pro", 6900, "參考價（同捆包價可能不同）"],
+    ["史詩", "小淘氣 Rogue", "野性南方 Savage South", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "小淘氣 Rogue", "X戰警'97 第2季 X-Men '97 Season 2", 5000, "參考價（同捆包價可能不同）"],
+    ["史詩", "牌皇 Gambit", "魅惑王牌 Alluring Ace", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "牌皇 Gambit", "復仇者聯盟：末日之戰 Avengers: Doomsday", null, ""],
+    ["史詩", "牌皇 Gambit", "破障先鋒 Barrier Buster", null, "第 8 賽季戰令（豪華版）"],
+    ["史詩", "牌皇 Gambit", "亡者之手 Dead Man's Hand", 3400, "參考價（同捆包價可能不同）"],
+    ["史詩", "牌皇 Gambit", "盜賊公會會長 Thieves Guildmaster", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "牌皇 Gambit", "X戰警'97 第2季 X-Men '97 Season 2", 5000, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "執業律師 Attorney At Law", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "夜魔俠：重生 第2季 Daredevil: Born Again Season 2", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "惡魔2099 Devil 2099", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "不是夜魔俠 Not Daredevil", 3800, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "暗影起步 Shadowed Start", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "夜魔俠 Daredevil", "無懼之人 The Man Without Fear", null, "第 11 賽季戰令（豪華版）"],
+    ["史詩", "安吉拉 Angela", "黑桃王牌 Ace of Spades", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "安吉拉 Angela", "奧丁的美麗女兒 Odin's Beautiful Daughter", null, "第 5 賽季戰令（豪華版）"],
+    ["史詩", "安吉拉 Angela", "冥界女王 Queen of Hel", 4800, "參考價（同捆包價可能不同）"],
+    ["史詩", "刀鋒戰士 Blade", "刀鋒騎士 Blade Knight", null, ""],
+    ["史詩", "刀鋒戰士 Blade", "安息療癒 Restful Recovery", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "刀鋒戰士 Blade", "星光暗影 Starlit Shadow", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "刀鋒戰士 Blade", "吸血鬼之王 Vampire King", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "鳳凰女 Phoenix", "黑鳳凰 Dark Phoenix", null, "第 4 賽季戰令（豪華版）"],
+    ["史詩", "鳳凰女 Phoenix", "春之王座 Seat of Spring", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "鳳凰女 Phoenix", "翠綠時尚 Verdant Vogue", null, ""],
+    ["史詩", "鳳凰女 Phoenix", "碧綠時尚 Viridian Vogue", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "鳳凰女 Phoenix", "白冠鳳凰 White Crown Phoenix", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "白皇后 Emma Frost", "掠奪者黑皇后 Black Queen of the Marauders", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "白皇后 Emma Frost", "晚宴風華 Gala Glam", null, ""],
+    ["史詩", "白皇后 Emma Frost", "鳳凰鑽石 Phoenix Diamond", null, "第 3 賽季戰令（豪華版）"],
+    ["史詩", "白皇后 Emma Frost", "方塊皇后 Queen of Diamonds", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "白皇后 Emma Frost", "X革命 X-Revolution", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "奧創 Ultron", "復仇者聯盟2：奧創紀元 Avengers: Age of Ultron", null, ""],
+    ["史詩", "奧創 Ultron", "機械潮酷 Cybernetic Drip", null, ""],
+    ["史詩", "奧創 Ultron", "無限奧創 Infinity Ultron", null, "第 5 賽季戰令（豪華版）"],
+    ["史詩", "奧創 Ultron", "奧丁之力奧創 Odinforce Ultron", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "奧創 Ultron", "奧創-15 Ultron-15", null, "第 9 賽季戰令"],
+    ["史詩", "奧創 Ultron", "廢土機械人 Wasteland Robot", null, "活動獎勵：Season Event - Scroll of the Immortal Beasts"],
+    ["史詩", "奧創 Ultron", "X奧創 X-Tron", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "霹靂火 Human Torch", "未來基金會 Future Foundation", null, "1 皮膚幣兌換"],
+    ["史詩", "霹靂火 Human Torch", "紅心傑克 Jack of Hearts", 3300, "參考價（同捆包價可能不同）"],
+    ["史詩", "霹靂火 Human Torch", "負空間角鬥士 Negative Zone Gladiator", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "霹靂火 Human Torch", "陽光滋滋 Sunny Sizzler", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "霹靂火 Human Torch", "神奇4俠：第一步 The Fantastic Four: First Steps", 3400, "參考價（同捆包價可能不同）"],
+    ["史詩", "石頭人 The Thing", "宇宙大廚 Cosmic Cook", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "石頭人 The Thing", "未來基金會 Future Foundation", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "石頭人 The Thing", "岩石潮汐 Rocky Tide", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "石頭人 The Thing", "陽光石頭人 Sunshine Thing", null, ""],
+    ["史詩", "石頭人 The Thing", "共生體石頭人 Symbiote-Thing", null, ""],
+    ["史詩", "石頭人 The Thing", "神奇4俠：第一步 The Fantastic Four: First Steps", 3400, "參考價（同捆包價可能不同）"],
+    ["史詩", "石頭人 The Thing", "風衣 Trench Coat", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "神奇先生 Mister Fantastic", "神奇老爸 Dad-Tastic Reed", null, ""],
+    ["史詩", "神奇先生 Mister Fantastic", "丹納姆·凱特：教授 Danum Ket: the Professor", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "神奇先生 Mister Fantastic", "神奇海灘老爸 Fantastic Beach Dad", 1400, "參考價（同捆包價可能不同）"],
+    ["史詩", "神奇先生 Mister Fantastic", "未來基金會 Future Foundation", null, ""],
+    ["史詩", "神奇先生 Mister Fantastic", "神奇4俠：第一步 The Fantastic Four: First Steps", 3400, "參考價（同捆包價可能不同）"],
+    ["史詩", "神奇先生 Mister Fantastic", "造物主 The Maker", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "隱形女 Invisible Woman", "未來基金會 Future Foundation", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "隱形女 Invisible Woman", "惡意 Malice", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "隱形女 Invisible Woman", "神奇4俠：第一步 The Fantastic Four: First Steps", 3400, "參考價（同捆包價可能不同）"],
+    ["史詩", "鐵拳 Iron Fist", "二元之拳 Binary Fist", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "鐵拳 Iron Fist", "阿戈摩托不朽之器 Immortal Weapon of Agamotto", null, "第 2 賽季戰令"],
+    ["史詩", "鐵拳 Iron Fist", "林少：擊倒者 Lin Shao: the Knockout", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "鐵拳 Iron Fist", "鳳凰之拳 Phoenix Fist", null, ""],
+    ["史詩", "鐵拳 Iron Fist", "神龍冠軍 Shenloong Champion", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "鐵拳 Iron Fist", "劍術大師 Sword Master", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "無血狂戰士 Bloodless Berserker", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "死侍與狼人 Deadpool & Wolverine", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "犬兄弟X Dog Brother X", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "補丁 Patch", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "鳳凰武器 Weapon Phoenix", null, "第 3 賽季戰令（豪華版）"],
+    ["史詩", "金剛狼 Wolverine", "武器X Weapon X", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "金剛狼 Wolverine", "酷寒戰士 Winter Soldier", null, "第 6 賽季戰令（豪華版）"],
+    ["史詩", "金剛狼 Wolverine", "X之死 X Deaths", null, "第 11 賽季戰令（豪華版）"],
+    ["史詩", "金剛狼 Wolverine", "X-2099", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "靈蝶 Psylocke", "血之獵人 Blood Kariudo", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "靈蝶 Psylocke", "商務精英 Business Elite", null, "第 10 賽季戰令（豪華版）"],
+    ["史詩", "靈蝶 Psylocke", "昔日囚徒海盜 Once-Captive Corsair", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "靈蝶 Psylocke", "復仇 Vengeance", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "陸行鯊杰夫 Jeff", "8位元大亂鬥 8-Bit Bash", null, "活動獎勵：Season 6 Event - Whac-a-Jeff"],
+    ["史詩", "陸行鯊杰夫 Jeff", "毛絨鯊寶 Cuddly Fuzzlefin", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "陸行鯊杰夫 Jeff", "偽裝海豚 Incognito Dolphin", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "陸行鯊杰夫 Jeff", "傑夫死侍 Jeff-Pool", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "陸行鯊杰夫 Jeff", "噬咬女僕 Maid To Chomp", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "陸行鯊杰夫 Jeff", "披羊皮的鯊魚 Shark in Sheep's Clothing", null, ""],
+    ["史詩", "陸行鯊杰夫 Jeff", "鯊諾斯 Sharknos", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "亞當術士 Adam Warlock", "血魂 Blood Soul", null, "第 1 賽季戰令（豪華版）"],
+    ["史詩", "亞當術士 Adam Warlock", "銀河守護隊3 Guardians of the Galaxy Vol. 3", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "亞當術士 Adam Warlock", "不朽化身 Immortal Avatar", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "亞當術士 Adam Warlock", "生命法庭 Living Tribunal", null, "第 7 賽季戰令（豪華版）"],
+    ["史詩", "亞當術士 Adam Warlock", "大法師 Magus", null, "第 5 賽季戰令"],
+    ["史詩", "亞當術士 Adam Warlock", "完美時裝 Tailored Perfection", null, ""],
+    ["史詩", "納摩 Namor", "黑豹2：瓦干達萬歲 Black Panther: Wakanda Forever", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "納摩 Namor", "時序君王 Chronal Monarch", null, "第 11 賽季戰令（豪華版）"],
+    ["史詩", "納摩 Namor", "鳳凰之王 Phoenix King", null, "第 3 賽季戰令（豪華版）"],
+    ["史詩", "納摩 Namor", "復古X戰衣 Retro X-Uniform", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "納摩 Namor", "海洋森巴 Sea Samba", null, ""],
+    ["史詩", "星爵 Star-Lord", "斯帕塔克斯之王 King of Spartax", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "傳奇極客 Game-Lord", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "榮耀槍手 Glory Gunner", null, "第 8 賽季戰令"],
+    ["史詩", "星爵 Star-Lord", "狂放守護者 Groovy Guardian", null, ""],
+    ["史詩", "星爵 Star-Lord", "銀河守護隊3 Guardians of the Galaxy Vol. 3", 4500, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "獅鬃 Lion's Mane", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "太陽之主 Master of the Sun", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "星際泳將 Star Swimmer", 2400, "參考價（同捆包價可能不同）"],
+    ["史詩", "星爵 Star-Lord", "星光亡命徒 Starlit Outlaw", null, "第 4 賽季戰令（豪華版）"],
+    ["史詩", "潘妮·帕克 Peni Parker", "液態外殼 Liquid Shell", 4800, "參考價（同捆包價可能不同）"],
+    ["史詩", "潘妮·帕克 Peni Parker", "猛毒#M VEN#M", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "潘妮·帕克 Peni Parker", "廢土機甲 Wasteland Mech", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "潘妮·帕克 Peni Parker", "八束脛 Yatsukahagi", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "復仇者聯盟：末日之戰 Avengers: Doomsday", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "血色戰士 Blood Soldier", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "美國隊長2：酷寒戰士 Captain America: the Winter Soldier", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "革命 Revolution", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "夏日戰士 Summer Soldier", 2400, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "雷霆特攻隊* Thunderbolts*", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "冬日戰士 Winter Soldier", "寒冬牛仔 Winter Buckaroo", null, ""],
+    ["史詩", "雷神 Thor", "復仇者聯盟：末日之戰 Avengers: Doomsday", null, ""],
+    ["史詩", "雷神 Thor", "寒冬之神 God of Winter", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷神 Thor", "雷霆先鋒 Herald of Thunder", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷神 Thor", "雷神之王 King Thor", 6000, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷神 Thor", "閃電疾速 Lightning Fast", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷神 Thor", "阿斯加德之王 Lord of Asgard", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "雷神 Thor", "低調雷神 Low-Key Thor", null, "第 7 賽季戰令（豪華版）"],
+    ["史詩", "雷神 Thor", "復仇者聯盟 The Avengers", null, "活動獎勵：S10 Infinity Finale Event"],
+    ["史詩", "雷神 Thor", "不配雷神 Unworthy Thor", null, "第 8 賽季戰令（豪華版）"],
+    ["史詩", "雷神 Thor", "神選之浪 Worthy Waves", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "復仇者聯盟2：奧創紀元 Avengers: Age of Ultron", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "混沌禮服 Chaos Gown", 1200, "參考價（同捆包價可能不同）"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "奇異博士2：失控多重宇宙 Doctor Strange in the Multiverse of Madness", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "商場女主人 Emporium Matron", null, "第 1 賽季戰令"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "亡者女王 The Queen of the Dead", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "緋紅女巫 Scarlet Witch", "虛擬狂想 Virtual Insanity", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "萬磁王 Magneto", "復仇者聯盟：末日之戰 Avengers: Doomsday", null, ""],
+    ["史詩", "萬磁王 Magneto", "黑金 Black & Gold", null, ""],
+    ["史詩", "萬磁王 Magneto", "馬格努斯王 King Magnus", null, "第 1 賽季戰令（豪華版）"],
+    ["史詩", "萬磁王 Magneto", "克拉科閒翁 Magnetic Vintage", null, ""],
+    ["史詩", "萬磁王 Magneto", "磁力大師 Master of Magnetism", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "萬磁王 Magneto", "秋之王座 Seat of Autumn", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "萬磁王 Magneto", "時間暴君 Temporal Tyrant", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "萬磁王 Magneto", "萬磁王審判 The Trial of Magneto", null, "第 4 賽季戰令"],
+    ["史詩", "萬磁王 Magneto", "狂野霸主 Untamed Overlord", null, "第 8 賽季戰令（豪華版）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "超凡紙袋俠 Bag-Man Beyond", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "黑金 Black & Gold", null, ""],
+    ["史詩", "蜘蛛俠 Spider-Man", "黑色戰衣 Black Suit", null, "第 3 賽季戰令（豪華版）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "海岸攀牆者 Coastal Wall-Crawler", 1400, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "未來基金會 Future Foundation", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "狂放擺盪 Groovy Swing", null, ""],
+    ["史詩", "蜘蛛俠 Spider-Man", "蜘蛛怪人 Man-Spider", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "漫威宇宙入侵 Marvel Cosmic Invasion", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "漫威蜘蛛俠2 Marvel's Spider-Man 2", 1400, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "蜘蛛俠：嶄新的一天 Spider-Man: Brand New Day", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "蜘蛛俠 Spider-Man", "冬日鄰居 Winter Neighbor", 7600, "參考價（同捆包價可能不同）"],
+    ["史詩", "毒液 Venom", "殘留印記 Lingering Imprint", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "毒液 Venom", "漫威宇宙入侵 Marvel Cosmic Invasion", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "毒液 Venom", "粉紅泡泡 Pink Bubble", null, ""],
+    ["史詩", "毒液 Venom", "奧茲總統 President Ozzy", null, ""],
+    ["史詩", "毒液 Venom", "太空騎士 Space Knight", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "毒液 Venom", "猛毒綻放 Venom Bloom", null, "第 9 賽季戰令（豪華版）"],
+    ["史詩", "毒液 Venom", "諸界之戰 War of the Realms", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "鋼鐵俠 Iron Man", "血刃裝甲 Blood Edge Armor", null, "第 1 賽季戰令（豪華版）"],
+    ["史詩", "鋼鐵俠 Iron Man", "鋼鐵法老 Iron Pharaoh", null, "第 9 賽季戰令（豪華版）"],
+    ["史詩", "鋼鐵俠 Iron Man", "馬克I Mark I", null, ""],
+    ["史詩", "鋼鐵俠 Iron Man", "漫威東京：格鬥之魂 Marvel Tōkon: Fighting Souls", 6000, "參考價（同捆包價可能不同）"],
+    ["史詩", "鋼鐵俠 Iron Man", "白銀百夫長 Silver Centurion", null, "第 11 賽季戰令"],
+    ["史詩", "鋼鐵俠 Iron Man", "蒸汽動力 Steam Power", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "鋼鐵俠 Iron Man", "卓越鋼鐵人 Superior Iron Man", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "鋼鐵俠 Iron Man", "復仇者聯盟 The Avengers", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑寡婦 Black Widow", "獅之心跳 Lion's Heartbeat", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑寡婦 Black Widow", "午夜懸疑 Midnight Suspense", null, "第 5 賽季戰令（豪華版）"],
+    ["史詩", "黑寡婦 Black Widow", "巴恩斯夫人 Mrs. Barnes", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑寡婦 Black Widow", "鳳凰黑寡婦 Phoenix Widow", null, ""],
+    ["史詩", "黑寡婦 Black Widow", "紅毯面紗 Red Runway Veil", null, "第 2 賽季戰令（豪華版）"],
+    ["史詩", "黑寡婦 Black Widow", "白色戰衣 White Suit", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "松鼠女 Squirrel Girl", "橡果神格 Acorn Divinity", 4800, "參考價（同捆包價可能不同）"],
+    ["史詩", "松鼠女 Squirrel Girl", "喜悅龍女 Cheerful Dragoness", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "松鼠女 Squirrel Girl", "時序松鼠 Chronal Squirrel", null, "第 11 賽季戰令（豪華版）"],
+    ["史詩", "松鼠女 Squirrel Girl", "莫琳·艾倫：程式員 Maureen Allene: the Programmer", null, "活動獎勵：Season 7 Event - ESU Open Day"],
+    ["史詩", "松鼠女 Squirrel Girl", "搖滾松鼠 Nut Rocker", null, "第 2 賽季戰令（豪華版）"],
+    ["史詩", "松鼠女 Squirrel Girl", "小熊貓 Red Panda", null, ""],
+    ["史詩", "松鼠女 Squirrel Girl", "野性松鼠 Savage Squirrel", null, "第 10 賽季戰令（豪華版）"],
+    ["史詩", "松鼠女 Squirrel Girl", "陽光松鼠 Sunshine Squirrel", 3000, "參考價（同捆包價可能不同）"],
+    ["史詩", "松鼠女 Squirrel Girl", "都市獵人 Urban Hunter", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "雪月 Luna Snow", "胭紅卡帶 Carmine Cassette", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "雪月 Luna Snow", "朴善英：舞者 Park Sun-Young: the Dancer", null, "第 7 賽季戰令（豪華版）"],
+    ["史詩", "雪月 Luna Snow", "閃耀之星 Shining Star", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "蝕月騎士 Eclipse Knight", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "永恆騎士 Eternity Knight", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "孔蘇之拳 Fist of Khonshu", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "復仇之拳 Fist of Vengeance", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "梅花國王 King of Clubs", null, "第 6 賽季戰令（豪華版）"],
+    ["史詩", "月光騎士 Moon Knight", "騎士先生 Mister Knight", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "月光駭客 Moonjack Hacker", 5400, "參考價（同捆包價可能不同）"],
+    ["史詩", "月光騎士 Moon Knight", "鳳凰騎士 Phoenix Knight", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "秘客 Magik", "詭秘戰甲 Eldritch Armor", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "秘客 Magik", "冰封惡魔 Frozen Demon", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "秘客 Magik", "鳳凰惡魔 Phoenix Demon", 2100, "參考價（同捆包價可能不同）"],
+    ["史詩", "格魯特 Groot", "仙人掌格魯特 Grootlactus", null, "第 10 賽季戰令"],
+    ["史詩", "格魯特 Groot", "銀河守護隊3 Guardians of the Galaxy Vol. 3", 4500, "參考價（同捆包價可能不同）"],
+    ["史詩", "格魯特 Groot", "節日歡樂 Holiday Happiness", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "格魯特 Groot", "鐵木巨蛇 Ironwood Serpent", null, ""],
+    ["史詩", "黑豹 Black Panther", "復仇者聯盟3：無限之戰 Avengers: Infinity War", null, "活動獎勵：S10 Infinity Finale Event"],
+    ["史詩", "黑豹 Black Panther", "豹神選民 Bast's Chosen", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑豹 Black Panther", "星際利爪 Galactic Claw", null, "第 0 賽季戰令（豪華版）"],
+    ["史詩", "黑豹 Black Panther", "瓦干達之王 King of Wakanda", null, "第 6 賽季戰令（豪華版）"],
+    ["史詩", "黑豹 Black Panther", "鳳凰黑豹 Phoenix Panther", 2100, "參考價（同捆包價可能不同）"],
+    ["史詩", "黑豹 Black Panther", "極地黑豹 Polar Panther", null, ""],
+    ["史詩", "黑豹 Black Panther", "三詛咒之王 Thrice-Cursed King", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "斗篷與匕首 Cloak & Dagger", "生長與腐朽 Growth & Decay", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "斗篷與匕首 Cloak & Dagger", "暮光雙人組 Twilight Duo", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "海拉 Hela", "亡者迪斯可 Disco of the Dead", null, ""],
+    ["史詩", "海拉 Hela", "宇宙女帝 Empress of the Cosmos", null, "第 0 賽季戰令"],
+    ["史詩", "海拉 Hela", "死亡女神 Goddess of Death", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "海拉 Hela", "野性君主 Savage Monarch", null, ""],
+    ["史詩", "海拉 Hela", "救贖者 The Redeemed", null, ""],
+    ["史詩", "海拉 Hela", "闇之烏 Yami No Karasu", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "賞金獵人 Bounty Hunter", null, "第 1 賽季戰令（豪華版）"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "大熊貓 Giant Panda", null, ""],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "黃金工匠 Golden Artificer", null, "第 9 賽季戰令（豪華版）"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "銀河守護隊3 Guardians of the Galaxy Vol. 3", 4500, "參考價（同捆包價可能不同）"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "閣樓火箭 Rocket of the Rafters", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "共生體浣熊 Symbiote Raccoon", null, "第 3 賽季戰令"],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "垃圾之王 Trash King", null, ""],
+    ["史詩", "火箭浣熊 Rocket Raccoon", "狂野寒冬 Wild Winter", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "美國隊長2：酷寒戰士 Captain America: the Winter Soldier", null, "活動獎勵：Infinity Finale Event"],
+    ["史詩", "美國隊長 Captain America", "角鬥士隊長 Captain Gladiator", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "克林塔隊長 Captain Klyntar", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "詛咒隊長 Cursed Captain", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "星際鷹爪 Galactic Talon", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "原始愛國者 Primal Patriot", null, "第 8 賽季戰令（豪華版）"],
+    ["史詩", "美國隊長 Captain America", "海濱哨兵 Seaside Sentinel", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "美國隊長 Captain America", "星條風采 Star Spangled Style", null, "第 2 賽季戰令（豪華版）"],
+    ["史詩", "鷹眼 Hawkeye", "二元之箭 Binary Arrow", 1400, "參考價（同捆包價可能不同）"],
+    ["史詩", "鷹眼 Hawkeye", "自由落體 Freefall", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "鷹眼 Hawkeye", "星際獠牙 Galactic Fangs", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "鷹眼 Hawkeye", "老年鷹眼 Old Man Hawkeye", null, "第 4 賽季戰令（豪華版）"],
+    ["史詩", "螳螂女 Mantis", "阿卡班信徒 Akkaban Acolyte", null, "第 9 賽季戰令（豪華版）"],
+    ["史詩", "螳螂女 Mantis", "黑金 Black & Gold", null, "活動獎勵：Season 7 Event - ESU Open Day"],
+    ["史詩", "螳螂女 Mantis", "花之少女 Flora Maiden", 1100, "參考價（同捆包價可能不同）"],
+    ["史詩", "螳螂女 Mantis", "星際角鬥士 Galactic Gladiator", null, "第 6 賽季戰令（豪華版）"],
+    ["史詩", "螳螂女 Mantis", "銀河守護隊3 Guardians of the Galaxy Vol. 3", 4500, "參考價（同捆包價可能不同）"],
+    ["史詩", "螳螂女 Mantis", "翡翠少女 Jade Maiden", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "螳螂女 Mantis", "曼蒂·塞萊斯汀：接待員 Mandy Celestine: the Greeter", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "奇異博士 Doctor Strange", "星界奧秘 Astral Arcana", null, "第 10 賽季戰令（豪華版）"],
+    ["史詩", "奇異博士 Doctor Strange", "復仇者聯盟3：無限之戰 Avengers: Infinity War", null, "活動獎勵：S10 Infinity Finale Event"],
+    ["史詩", "奇異博士 Doctor Strange", "魔法之神 God of Magic", null, "第 0 賽季戰令（豪華版）"],
+    ["史詩", "奇異博士 Doctor Strange", "老年奇異博士 Old Man Strange", null, "1 皮膚幣兌換"],
+    ["史詩", "奇異博士 Doctor Strange", "魅影術士 Phantom Sorcerer", null, ""],
+    ["史詩", "奇異博士 Doctor Strange", "星際至尊法師 Sorcerer Supreme of the Galaxy", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "奇異博士 Doctor Strange", "史蒂芬·桑德斯：醫生 Stephen Sanders: the Doctor", null, "第 7 賽季戰令（豪華版）"],
+    ["史詩", "洛基 Loki", "紙鶴騙徒 Crane Deceiver", null, "第 4 賽季戰令（豪華版）"],
+    ["史詩", "洛基 Loki", "洛基 第2季 Loki Season 2", 1800, "參考價（同捆包價可能不同）"],
+    ["史詩", "洛基 Loki", "低調洛基 Low-Key Loki", null, "第 7 賽季戰令"],
+    ["史詩", "洛基 Loki", "總統服飾 Presidential Attire", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "洛基 Loki", "悠閒長袍 Robe of Relaxation", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "洛基 Loki", "復仇者聯盟 The Avengers", 2200, "參考價（同捆包價可能不同）"],
+    ["史詩", "洛基 Loki", "編年史家 The Chronicler", null, "第 10 賽季戰令（豪華版）"],
+    ["史詩", "暴風女 Storm", "莫西干搖滾 Mohawk Rock", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "暴風女 Storm", "孤兒女王 Queen of Orphans", null, ""],
+    ["史詩", "暴風女 Storm", "瓦干達女王 Queen of Wakanda", null, "第 6 賽季戰令"],
+    ["史詩", "暴風女 Storm", "神聖蒼穹 Sacred Skies", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "暴風女 Storm", "共生體風暴 Symbiote Storm", null, "1 皮膚幣兌換"],
+    ["史詩", "暴風女 Storm", "終極風行者 Ultimate Wind-Rider", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "懲罰者 The Punisher", "夜魔俠：重生 Daredevil: Born Again", 2800, "參考價（同捆包價可能不同）"],
+    ["史詩", "懲罰者 The Punisher", "法蘭克怪物 Franken-Castle", null, "第 5 賽季戰令（豪華版）"],
+    ["史詩", "懲罰者 The Punisher", "掠奪者神射手 Marauder Marksman", 3100, "參考價（同捆包價可能不同）"],
+    ["史詩", "懲罰者 The Punisher", "制裁者2099 Punisher 2099", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "懲罰者 The Punisher", "沙暴戰士 Sandstorm Soldier", null, ""],
+    ["史詩", "綠巨人 Hulk", "無限浩克 Infinity Hulk", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "綠巨人 Hulk", "喬·費希特 Joe Fixit", null, "第 2 賽季戰令（豪華版）"],
+    ["史詩", "綠巨人 Hulk", "大師 Maestro", 2500, "參考價（同捆包價可能不同）"],
+    ["史詩", "綠巨人 Hulk", "龐克狂怒 Punk Rage", 1600, "參考價（同捆包價可能不同）"],
+    ["史詩", "綠巨人 Hulk", "蜘蛛俠：嶄新的一天 Spider-Man: Brand New Day", 2200, "參考價（同捆包價可能不同）"],
+    ["傳奇", "暴風女 Storm", "餘暉 Afterglow", null, "2026 年 12 月 25 日上架"],
+    ["傳奇", "鋼鐵俠 Iron Man", "琥珀弧光 Amber Arc", null, "2026 年 12 月 25 日上架"],
+    ["傳奇", "白皇后 Emma Frost", "霜華名伶 Frostbite Femme", null, "2026 年 12 月 25 日上架"],
+    ["傳奇", "隱形女 Invisible Woman", "曼哈頓初雪 Manhattan Mirage", null, "2026 年 12 月 25 日上架"]
+  ];
+
+  function seedEntries() {
+    var tracked = [
+      {
+        id: 'seed-2', hero: '鳳凰女 Phoenix', skin: '黑皇后', status: '想要', rarity: '傳奇',
+        price: null, currency: '星際幣', referencePrice: false, deadline: '2027-01-01',
+        priority: 4, notes: '預計上架日期，留意官方消息', sourceUrl: ''
+      },
+      {
+        id: 'seed-3', hero: '暴風女 Storm', skin: '馭浪女神', status: '返場中', rarity: '',
+        price: null, currency: '星際幣', referencePrice: false, deadline: '2027-01-15',
+        priority: 3, notes: '夏日皮膚返場中。', sourceUrl: ''
+      },
+      {
+        id: 'seed-4', hero: '陸行鯊杰夫 Jeff', skin: '夏日皮膚（待確認款式）', status: '等返場', rarity: '',
+        price: null, currency: '星際幣', referencePrice: false, deadline: '',
+        priority: 4, notes: '等夏日系列返場再揀款。', sourceUrl: ''
+      },
+      {
+        id: 'seed-5', hero: '雷神 Thor', skin: '免費活動皮膚', status: '免費可領', rarity: '',
+        price: null, currency: '免費', referencePrice: false, deadline: '2027-01-08',
+        priority: 2, notes: '睇直播可領，唔好錯過截止。', sourceUrl: ''
+      }
+    ];
+    var catalog = CATALOG.map(function (row, i) {
+      var isElegantEye = row[2] === '束光紳士 Elegant Eye';
+      return {
+        id: isElegantEye ? 'seed-1' : 'cat-' + (i + 1),
+        hero: row[1],
+        skin: row[2],
+        status: isElegantEye ? '等返場' : '未收藏',
+        rarity: row[0],
+        price: row[3],
+        currency: '星際幣',
+        referencePrice: row[3] !== null,
+        deadline: '',
+        priority: isElegantEye ? 5 : 1,
+        notes: row[4],
+        sourceUrl: ''
+      };
+    });
+    return tracked.concat(catalog);
+  }
+
+  function loadState() {
+    var fallback = { entries: seedEntries(), balances: { credits: 0, blue: 0 } };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      var rawEntries = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+      if (!rawEntries) return fallback;
+      var normalized = normalizeEntries(rawEntries);
+      if (rawEntries.length > 0 && normalized.length === 0) return fallback;
+      var balancesRaw = Array.isArray(parsed) ? null : parsed.balances;
+      deletedSeedIds = (!Array.isArray(parsed) && Array.isArray(parsed.deletedSeedIds))
+        ? parsed.deletedSeedIds.filter(function (id) { return typeof id === 'string'; })
+        : [];
+      var savedSeedVersion = (!Array.isArray(parsed) && typeof parsed.seedVersion === 'number')
+        ? parsed.seedVersion : 1;
+      if (savedSeedVersion < SEED_VERSION) {
+        var byId = {};
+        normalized.forEach(function (entry) { byId[entry.id] = entry; });
+        seedEntries().forEach(function (seed) {
+          if (deletedSeedIds.indexOf(seed.id) !== -1) return;
+          var existing = byId[seed.id];
+          if (!existing) {
+            normalized.push(seed);
+            return;
+          }
+          var personalStatus = (existing.status === '已擁有' || existing.status === '已放棄' || existing.status === '想要')
+            ? existing.status : null;
+          var keepPriority = existing.priority;
+          Object.assign(existing, seed);
+          if (personalStatus) existing.status = personalStatus;
+          existing.priority = keepPriority;
+        });
+      }
+      return { entries: normalized, balances: normalizeBalances(balancesRaw) };
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 1, seedVersion: SEED_VERSION, deletedSeedIds: deletedSeedIds,
+        entries: entries, balances: balances
+      }));
+      return true;
+    } catch (err) {
+      if (!storageWarned) {
+        storageWarned = true;
+        showToast('未能儲存資料，請檢查瀏覽器有冇停用網站儲存空間。', 'error');
+      }
+      return false;
+    }
+  }
+
+  function showToast(message, type) {
+    if (!el.toast) return;
+    el.toast.textContent = message;
+    el.toast.className = 'toast show' + (type === 'error' ? ' error' : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.toast.className = 'toast' + (type === 'error' ? ' error' : '');
+    }, type === 'error' ? 4200 : 2800);
+  }
+
+  function statusClass(status) {
+    return STATUS_CLASS[status] || 'wanted';
+  }
+
+  function renderStars(priority) {
+    var html = '';
+    for (var i = 1; i <= 5; i++) {
+      html += '<span class="star' + (i <= priority ? ' on' : '') + '" aria-hidden="true">' + (i <= priority ? '★' : '☆') + '</span>';
+    }
+    return '<span class="stars" role="img" aria-label="優先度 ' + priority + ' / 5">' + html + '</span>';
+  }
+
+  function renderPriceHtml(entry) {
+    if (entry.currency === '免費') {
+      return '<span class="price-free">免費</span>';
+    }
+    if (entry.price === null) {
+      return '<span class="muted-text">未定價</span>';
+    }
+    var ref = entry.referencePrice ? ' <span class="ref-tag">參考價</span>' : '';
+    return '<span class="price-amount">' + escapeHtml(formatNumber(entry.price)) + ' ' + escapeHtml(entry.currency) + '</span>' + ref;
+  }
+
+  function renderDeadlineHtml(deadline) {
+    if (!deadline) {
+      return { html: '<span class="muted-text">未有截止日期</span>', cls: '' };
+    }
+    var diff = daysUntil(deadline);
+    var dateHtml = '<time datetime="' + escapeHtml(deadline) + '">' + escapeHtml(formatDate(deadline)) + '</time>';
+    if (diff < 0) {
+      return { html: dateHtml + '<span class="days-badge expired">已過期 ' + Math.abs(diff) + ' 日</span>', cls: 'expired' };
+    }
+    if (diff === 0) {
+      return { html: dateHtml + '<span class="days-badge urgent">今日截止</span>', cls: 'urgent' };
+    }
+    if (diff <= 7) {
+      return { html: dateHtml + '<span class="days-badge urgent">仲有 ' + diff + ' 日</span>', cls: 'urgent' };
+    }
+    return { html: dateHtml + '<span class="days-badge">仲有 ' + diff + ' 日</span>', cls: '' };
+  }
+
+  function renderCard(entry) {
+    var deadline = renderDeadlineHtml(entry.deadline);
+    var notesHtml = entry.notes
+      ? '<p class="notes">' + escapeHtml(entry.notes) + '</p>'
+      : '';
+    var sourceHtml = entry.sourceUrl
+      ? '<a class="source-link" href="' + escapeHtml(entry.sourceUrl) + '" target="_blank" rel="noopener noreferrer">查看來源 ↗</a>'
+      : '';
+    var rarity = entry.rarity ? escapeHtml(entry.rarity) : '<span class="muted-text">未分類</span>';
+
+    return (
+      '<article class="skin-card status-' + statusClass(entry.status) + '" data-id="' + escapeHtml(entry.id) + '">' +
+        '<div class="card-top">' +
+          '<div class="card-heading">' +
+            '<p class="hero-name">' + escapeHtml(entry.hero) + '</p>' +
+            '<h3 class="skin-name">' + escapeHtml(entry.skin) + '</h3>' +
+          '</div>' +
+          '<span class="status-badge status-' + statusClass(entry.status) + '">' + escapeHtml(entry.status) + '</span>' +
+        '</div>' +
+        '<dl class="card-facts">' +
+          '<div><dt>稀有度</dt><dd>' + rarity + '</dd></div>' +
+          '<div><dt>價格</dt><dd>' + renderPriceHtml(entry) + '</dd></div>' +
+          '<div><dt>截止日期</dt><dd class="deadline ' + deadline.cls + '">' + deadline.html + '</dd></div>' +
+          '<div><dt>優先度</dt><dd>' + renderStars(entry.priority) + '</dd></div>' +
+        '</dl>' +
+        notesHtml +
+        sourceHtml +
+        '<div class="card-actions">' +
+          '<button type="button" class="btn btn-small" data-action="edit" data-id="' + escapeHtml(entry.id) + '">編輯</button>' +
+          '<button type="button" class="btn btn-small btn-danger" data-action="delete" data-id="' + escapeHtml(entry.id) + '">刪除</button>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function computeBudget() {
+    var totals = { '星際幣': 0, '藍幣': 0, '人民幣': 0 };
+    var freeCount = 0;
+    var unpricedCount = 0;
+    var referenceCount = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      if (BUDGET_STATUSES.indexOf(entry.status) === -1) continue;
+      if (entry.currency === '免費') {
+        freeCount += 1;
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(totals, entry.currency)) {
+        if (typeof entry.price === 'number' && entry.price > 0) {
+          totals[entry.currency] += entry.price;
+          if (entry.referencePrice) referenceCount += 1;
+        } else if (entry.price === null) {
+          unpricedCount += 1;
+        }
+      }
+    }
+    return {
+      totals: totals,
+      freeCount: freeCount,
+      unpricedCount: unpricedCount,
+      referenceCount: referenceCount
+    };
+  }
+
+  function updateStats() {
+    var owned = 0, wanted = 0, waiting = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var status = entries[i].status;
+      if (status === '已擁有') owned += 1;
+      else if (status === '想要') wanted += 1;
+      else if (status === '等返場') waiting += 1;
+    }
+    el.statOwned.textContent = String(owned);
+    el.statWanted.textContent = String(wanted);
+    el.statWait.textContent = String(waiting);
+
+    var budget = computeBudget();
+    var html =
+      '<span class="budget-chip">星際幣 <strong>' + escapeHtml(formatNumber(budget.totals['星際幣'])) + '</strong></span>' +
+      '<span class="budget-chip">藍幣 <strong>' + escapeHtml(formatNumber(budget.totals['藍幣'])) + '</strong></span>' +
+      '<span class="budget-chip">人民幣 <strong>' + escapeHtml(formatNumber(budget.totals['人民幣'])) + '</strong></span>';
+    if (budget.freeCount > 0) {
+      html += '<span class="budget-chip">免費 <strong>' + budget.freeCount + '</strong> 件</span>';
+    }
+    if (budget.referenceCount > 0) {
+      html += '<span class="budget-note">含 ' + budget.referenceCount + ' 項參考價</span>';
+    }
+    if (budget.unpricedCount > 0) {
+      html += '<span class="budget-note">另有 ' + budget.unpricedCount + ' 件未定價</span>';
+    }
+    el.statBudget.innerHTML = html;
+  }
+
+  function budgetLineHtml(label, need, have, ok) {
+    var cls = 'is-zero';
+    var statusText = '無需購買';
+    if (need > 0) {
+      if (ok) {
+        cls = 'is-ok';
+        statusText = '夠買，淨餘 ' + formatNumber(have - need);
+      } else {
+        cls = 'is-short';
+        statusText = '仲差 ' + formatNumber(need - have);
+      }
+    }
+    return (
+      '<div class="budget-line ' + cls + '">' +
+        '<span class="budget-line-label">' + label + '</span>' +
+        '<span class="budget-line-detail">需要 ' + formatNumber(need) + '・現有 ' + formatNumber(have) + '</span>' +
+        '<strong>' + statusText + '</strong>' +
+      '</div>'
+    );
+  }
+
+  function renderBudget() {
+    var budget = computeBudget();
+    var needCredits = budget.totals['星際幣'];
+    var needBlue = budget.totals['藍幣'];
+    var needRmb = budget.totals['人民幣'];
+    var haveCredits = balances.credits;
+    var haveBlue = balances.blue;
+    var creditsOk = haveCredits >= needCredits;
+    var blueOk = haveBlue >= needBlue;
+    var overallOk = creditsOk && blueOk;
+
+    var summaryTitle;
+    var summaryClass;
+    if (!overallOk) {
+      var parts = [];
+      if (!creditsOk) parts.push('星際幣 ' + formatNumber(needCredits - haveCredits));
+      if (!blueOk) parts.push('藍幣 ' + formatNumber(needBlue - haveBlue));
+      summaryTitle = '預算未夠，仲差：' + parts.join('、');
+      summaryClass = 'is-short';
+    } else if (needCredits + needBlue === 0) {
+      summaryTitle = '暫時未有需要動用星際幣或藍幣嘅清單項目';
+      summaryClass = 'is-ok';
+    } else {
+      summaryTitle = '想買嘅都買得起，可以去馬！';
+      summaryClass = 'is-ok';
+    }
+
+    var notes = '';
+    if (needRmb > 0) {
+      notes += '<p class="budget-note">人民幣清單總額：' + escapeHtml(formatNumber(needRmb)) + ' 人民幣（未同餘額比較，請自行預留）。</p>';
+    }
+    if (budget.freeCount > 0) {
+      notes += '<p class="budget-note">另有 ' + budget.freeCount + ' 件免費項目，記得預時間領取。</p>';
+    }
+    if (budget.unpricedCount > 0) {
+      notes += '<p class="budget-note">有 ' + budget.unpricedCount + ' 件未定價，未計入上述總額。</p>';
+    }
+
+    el.budgetResult.innerHTML =
+      '<div class="budget-summary ' + summaryClass + '"><strong>' + escapeHtml(summaryTitle) + '</strong></div>' +
+      budgetLineHtml('星際幣', needCredits, haveCredits, creditsOk) +
+      budgetLineHtml('藍幣', needBlue, haveBlue, blueOk) +
+      notes;
+  }
+
+  function syncBalanceInputs() {
+    el.balanceCredits.value = String(balances.credits);
+    el.balanceBlue.value = String(balances.blue);
+  }
+
+  function renderHeroFilter() {
+    var current = el.heroFilter.value;
+    var heroSet = {};
+    for (var i = 0; i < entries.length; i++) heroSet[entries[i].hero] = true;
+    var heroes = Object.keys(heroSet).sort(function (a, b) {
+      return a.localeCompare(b, 'zh-Hant');
+    });
+    var html = '<option value="">全部英雄</option>';
+    for (var j = 0; j < heroes.length; j++) {
+      html += '<option value="' + escapeHtml(heroes[j]) + '">' + escapeHtml(heroes[j]) + '</option>';
+    }
+    el.heroFilter.innerHTML = html;
+    el.heroFilter.value = heroes.indexOf(current) !== -1 ? current : '';
+  }
+
+  function compareEntries(a, b, sort) {
+    if (sort === 'priority') {
+      return (b.priority - a.priority) || a.hero.localeCompare(b.hero, 'zh-Hant');
+    }
+    if (sort === 'deadline') {
+      if (a.deadline && b.deadline) {
+        return a.deadline.localeCompare(b.deadline) || (b.priority - a.priority);
+      }
+      if (a.deadline) return -1;
+      if (b.deadline) return 1;
+      return b.priority - a.priority;
+    }
+    if (sort === 'price-desc' || sort === 'price-asc') {
+      if (a.price === null && b.price === null) return b.priority - a.priority;
+      if (a.price === null) return 1;
+      if (b.price === null) return -1;
+      return sort === 'price-desc' ? (b.price - a.price) : (a.price - b.price);
+    }
+    return 0;
+  }
+
+  function renderList() {
+    var query = el.searchInput.value.trim().toLowerCase();
+    var statusVal = el.statusFilter.value;
+    var heroVal = el.heroFilter.value;
+    var rarityVal = el.rarityFilter.value;
+    var sortVal = el.sortSelect.value;
+
+    var filtered = entries.filter(function (entry) {
+      if (statusVal && entry.status !== statusVal) return false;
+      if (heroVal && entry.hero !== heroVal) return false;
+      if (rarityVal && entry.rarity !== rarityVal) return false;
+      if (query) {
+        var haystack = (entry.hero + ' ' + entry.skin).toLowerCase();
+        if (haystack.indexOf(query) === -1) return false;
+      }
+      return true;
+    });
+
+    var list = filtered.slice().sort(function (a, b) {
+      return compareEntries(a, b, sortVal);
+    });
+
+    var visible = list.slice(0, visibleLimit);
+    el.skinList.innerHTML = visible.map(renderCard).join('');
+    el.resultCount.textContent = '顯示 ' + visible.length + ' / ' + list.length + ' 件（全部 ' + entries.length + ' 件）';
+    el.loadMoreBtn.hidden = list.length <= visibleLimit;
+    if (!el.loadMoreBtn.hidden) {
+      el.loadMoreBtn.textContent = '顯示更多（仲有 ' + (list.length - visible.length) + ' 件）';
+    }
+
+    var hasFilters = Boolean(query || statusVal || heroVal || rarityVal);
+    el.clearFiltersBtn.hidden = !hasFilters;
+
+    if (list.length === 0) {
+      el.skinList.hidden = true;
+      el.emptyState.hidden = false;
+      if (entries.length === 0) {
+        el.emptyTitle.textContent = '未有皮膚記錄';
+        el.emptyText.textContent = '做好準備未？撳「新增皮膚」記低你第一套心水造型啦。';
+        el.emptyClearBtn.hidden = true;
+      } else {
+        el.emptyTitle.textContent = '搵唔到符合條件嘅皮膚';
+        el.emptyText.textContent = '試下改下搜尋字眼，或者放寬狀態／英雄篩選。';
+        el.emptyClearBtn.hidden = !hasFilters;
+      }
+    } else {
+      el.skinList.hidden = false;
+      el.emptyState.hidden = true;
+    }
+  }
+
+  function renderAll() {
+    renderHeroFilter();
+    updateStats();
+    renderBudget();
+    renderList();
+  }
+
+  function resetFilters() {
+    el.searchInput.value = '';
+    el.statusFilter.value = '';
+    el.heroFilter.value = '';
+    el.rarityFilter.value = '';
+    el.sortSelect.value = 'default';
+    visibleLimit = 120;
+  }
+
+  function clearFormError() {
+    el.formError.hidden = true;
+    el.formError.textContent = '';
+    var invalid = el.entryForm.querySelectorAll('[aria-invalid="true"]');
+    for (var i = 0; i < invalid.length; i++) invalid[i].removeAttribute('aria-invalid');
+  }
+
+  function updateCurrencyFields() {
+    var isFree = el.fieldCurrency.value === '免費';
+    el.fieldPrice.disabled = isFree;
+    el.fieldReference.disabled = isFree;
+    if (isFree) {
+      el.fieldPrice.value = '';
+      el.fieldReference.checked = false;
+      el.fieldPrice.placeholder = '免費皮膚唔使填價格';
+    } else {
+      el.fieldPrice.placeholder = '選填，例如 2000';
+    }
+  }
+
+  function openEntryDialog(entry) {
+    editingId = entry ? entry.id : null;
+    el.entryDialogTitle.textContent = entry ? '編輯皮膚資料' : '新增皮膚';
+    el.submitEntryBtn.textContent = entry ? '儲存改動' : '新增皮膚';
+    el.entryForm.reset();
+    clearFormError();
+    if (entry) {
+      el.fieldHero.value = entry.hero;
+      el.fieldSkin.value = entry.skin;
+      el.fieldStatus.value = entry.status;
+      el.fieldRarity.value = entry.rarity;
+      el.fieldPrice.value = entry.price === null ? '' : String(entry.price);
+      el.fieldCurrency.value = entry.currency;
+      el.fieldDeadline.value = entry.deadline;
+      el.fieldPriority.value = String(entry.priority);
+      el.fieldNotes.value = entry.notes;
+      el.fieldSource.value = entry.sourceUrl;
+      el.fieldReference.checked = entry.referencePrice;
+    }
+    updateCurrencyFields();
+    el.entryDialog.showModal();
+    el.fieldHero.focus();
+  }
+
+  function closeEntryDialog() {
+    if (el.entryDialog.open) el.entryDialog.close();
+    editingId = null;
+  }
+
+  function handleEntrySubmit(event) {
+    event.preventDefault();
+    clearFormError();
+
+    var hero = el.fieldHero.value.trim();
+    var skin = el.fieldSkin.value.trim();
+    var currency = el.fieldCurrency.value;
+    var priceRaw = el.fieldPrice.value.trim();
+    var sourceRaw = el.fieldSource.value.trim();
+    var deadline = el.fieldDeadline.value.trim();
+    var errors = [];
+    var invalidFields = [];
+
+    if (!hero) {
+      errors.push('請輸入英雄名稱。');
+      invalidFields.push(el.fieldHero);
+    }
+    if (!skin) {
+      errors.push('請輸入皮膚名稱。');
+      invalidFields.push(el.fieldSkin);
+    }
+
+    var price = null;
+    if (currency !== '免費' && priceRaw !== '') {
+      var n = Number(priceRaw);
+      if (!Number.isFinite(n) || n < 0) {
+        errors.push('價格要係 0 或以上嘅數字（可以留空）。');
+        invalidFields.push(el.fieldPrice);
+      } else {
+        price = n;
+      }
+    }
+
+    var sourceUrl = '';
+    if (sourceRaw) {
+      var parsed = parseHttpUrl(sourceRaw);
+      if (!parsed) {
+        errors.push('來源連結要係有效嘅 http 或 https 網址。');
+        invalidFields.push(el.fieldSource);
+      } else {
+        sourceUrl = parsed.href;
+      }
+    }
+
+    if (deadline && !isRealDate(deadline)) {
+      errors.push('截止日期格式唔正確。');
+      invalidFields.push(el.fieldDeadline);
+    }
+
+    if (errors.length > 0) {
+      for (var i = 0; i < invalidFields.length; i++) {
+        invalidFields[i].setAttribute('aria-invalid', 'true');
+      }
+      el.formError.textContent = errors[0];
+      el.formError.hidden = false;
+      invalidFields[0].focus();
+      return;
+    }
+
+    var priority = clampInt(el.fieldPriority.value, 1, 5, 3);
+    var status = STATUSES.indexOf(el.fieldStatus.value) !== -1 ? el.fieldStatus.value : '想要';
+    var safeCurrency = CURRENCIES.indexOf(currency) !== -1 ? currency : '星際幣';
+    var data = {
+      hero: hero.slice(0, 100),
+      skin: skin.slice(0, 140),
+      status: status,
+      rarity: el.fieldRarity.value.trim().slice(0, 60),
+      price: price,
+      currency: safeCurrency,
+      referencePrice: safeCurrency !== '免費' && el.fieldReference.checked && price !== null,
+      deadline: deadline,
+      priority: priority,
+      notes: el.fieldNotes.value.trim().slice(0, 1000),
+      sourceUrl: sourceUrl
+    };
+
+    if (editingId) {
+      var idx = entries.findIndex(function (entry) { return entry.id === editingId; });
+      if (idx !== -1) {
+        entries[idx] = Object.assign({}, entries[idx], data);
+        showToast('已更新皮膚資料。');
+      } else {
+        entries.unshift(Object.assign({ id: makeId() }, data));
+        showToast('已新增皮膚記錄。');
+      }
+    } else {
+      entries.unshift(Object.assign({ id: makeId() }, data));
+      showToast('已新增皮膚記錄。');
+    }
+
+    saveState();
+    editingId = null;
+    if (el.entryDialog.open) el.entryDialog.close();
+    renderAll();
+  }
+
+  function askConfirm(message, okLabel, title) {
+    return new Promise(function (resolve) {
+      confirmResolver = resolve;
+      el.confirmTitle.textContent = title || '確認操作';
+      el.confirmMessage.textContent = message;
+      el.confirmOkBtn.textContent = okLabel || '確定';
+      el.confirmDialog.showModal();
+    });
+  }
+
+  function finishConfirm(value) {
+    if (el.confirmDialog.open) el.confirmDialog.close();
+    var resolve = confirmResolver;
+    confirmResolver = null;
+    if (resolve) resolve(value);
+  }
+
+  function clearAllFilters() {
+    resetFilters();
+    renderList();
+  }
+
+  function handleExport() {
+    var payload = {
+      app: 'marvel-rivals-skin-tracker',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      entries: entries,
+      balances: balances
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'marvel-rivals-skins-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast('已匯出 JSON 備份。');
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result));
+        var rawEntries;
+        var balancesProvided = false;
+        var rawBalances = null;
+        if (Array.isArray(parsed)) {
+          rawEntries = parsed;
+        } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.entries)) {
+          rawEntries = parsed.entries;
+          if (Object.prototype.hasOwnProperty.call(parsed, 'balances')) {
+            balancesProvided = true;
+            rawBalances = parsed.balances;
+          }
+        } else {
+          throw new Error('匯入失敗：JSON 格式唔正確，要包含 entries 陣列。');
+        }
+        var normalized = normalizeEntries(rawEntries);
+        if (rawEntries.length > 0 && normalized.length === 0) {
+          throw new Error('匯入失敗：搵唔到有效嘅皮膚資料。');
+        }
+        entries = normalized;
+        if (balancesProvided) balances = normalizeBalances(rawBalances);
+        saveState();
+        syncBalanceInputs();
+        resetFilters();
+        renderAll();
+        showToast('已匯入 ' + entries.length + ' 件皮膚資料。');
+      } catch (err) {
+        var message = err && err.message ? err.message : '匯入失敗：請檢查 JSON 檔案。';
+        if (message.indexOf('匯入失敗') !== 0) message = '匯入失敗：' + message;
+        showToast(message, 'error');
+      }
+    };
+    reader.onerror = function () {
+      showToast('讀取檔案失敗，請再試一次。', 'error');
+    };
+    reader.readAsText(file);
+  }
+
+  function handleBalanceInput() {
+    var c = Number(el.balanceCredits.value);
+    var b = Number(el.balanceBlue.value);
+    balances.credits = Number.isFinite(c) && c >= 0 ? c : 0;
+    balances.blue = Number.isFinite(b) && b >= 0 ? b : 0;
+    saveState();
+    renderBudget();
+  }
+
+  function normalizeBalanceInputs() {
+    el.balanceCredits.value = String(balances.credits);
+    el.balanceBlue.value = String(balances.blue);
+  }
+
+  function init() {
+    var loaded = loadState();
+    entries = loaded.entries;
+    balances = loaded.balances;
+    saveState();
+    syncBalanceInputs();
+    renderAll();
+
+    el.addBtn.addEventListener('click', function () { openEntryDialog(null); });
+
+    function onFilterChange() { visibleLimit = 120; renderList(); }
+    el.searchInput.addEventListener('input', onFilterChange);
+    el.statusFilter.addEventListener('change', onFilterChange);
+    el.heroFilter.addEventListener('change', onFilterChange);
+    el.rarityFilter.addEventListener('change', onFilterChange);
+    el.sortSelect.addEventListener('change', onFilterChange);
+    el.loadMoreBtn.addEventListener('click', function () { visibleLimit += 120; renderList(); });
+    el.clearFiltersBtn.addEventListener('click', clearAllFilters);
+    el.emptyClearBtn.addEventListener('click', clearAllFilters);
+
+    el.skinList.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('button[data-action]') : null;
+      if (!button) return;
+      var id = button.getAttribute('data-id');
+      var entry = entries.find(function (item) { return item.id === id; });
+      if (!entry) return;
+      var action = button.getAttribute('data-action');
+      if (action === 'edit') {
+        openEntryDialog(entry);
+      } else if (action === 'delete') {
+        askConfirm('確定要刪除「' + entry.hero + ' — ' + entry.skin + '」？刪除之後無法復原。', '刪除', '刪除皮膚記錄')
+          .then(function (confirmed) {
+            if (!confirmed) return;
+            if ((id.indexOf('seed-') === 0 || id.indexOf('cat-') === 0) && deletedSeedIds.indexOf(id) === -1) deletedSeedIds.push(id);
+            entries = entries.filter(function (item) { return item.id !== id; });
+            saveState();
+            renderAll();
+            showToast('已刪除皮膚記錄。');
+          });
+      }
+    });
+
+    el.entryForm.addEventListener('submit', handleEntrySubmit);
+    el.entryForm.addEventListener('input', function (event) {
+      if (event.target && event.target.removeAttribute) event.target.removeAttribute('aria-invalid');
+      if (!el.formError.hidden) {
+        el.formError.hidden = true;
+        el.formError.textContent = '';
+      }
+    });
+    el.fieldCurrency.addEventListener('change', updateCurrencyFields);
+
+    el.closeEntryBtn.addEventListener('click', closeEntryDialog);
+    el.cancelEntryBtn.addEventListener('click', closeEntryDialog);
+    el.entryDialog.addEventListener('click', function (event) {
+      if (event.target === el.entryDialog) closeEntryDialog();
+    });
+    el.entryDialog.addEventListener('close', function () { editingId = null; });
+
+    el.confirmCancelBtn.addEventListener('click', function () { finishConfirm(false); });
+    el.confirmOkBtn.addEventListener('click', function () { finishConfirm(true); });
+    el.confirmDialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      finishConfirm(false);
+    });
+    el.confirmDialog.addEventListener('click', function (event) {
+      if (event.target === el.confirmDialog) finishConfirm(false);
+    });
+
+    el.balanceCredits.addEventListener('input', handleBalanceInput);
+    el.balanceBlue.addEventListener('input', handleBalanceInput);
+    el.balanceCredits.addEventListener('blur', normalizeBalanceInputs);
+    el.balanceBlue.addEventListener('blur', normalizeBalanceInputs);
+
+    el.exportBtn.addEventListener('click', handleExport);
+    el.importBtn.addEventListener('click', function () { el.importFile.click(); });
+    el.importFile.addEventListener('change', function () {
+      var file = el.importFile.files && el.importFile.files[0];
+      el.importFile.value = '';
+      handleImportFile(file);
+    });
+
+    el.resetBtn.addEventListener('click', function () {
+      askConfirm('所有皮膚記錄同預算餘額會還原成預設資料，你嘅改動會消失。確定要重設？', '重設', '重設為預設資料')
+        .then(function (confirmed) {
+          if (!confirmed) return;
+          entries = seedEntries();
+          balances = { credits: 0, blue: 0 };
+          deletedSeedIds = [];
+          saveState();
+          syncBalanceInputs();
+          resetFilters();
+          renderAll();
+          showToast('已重設為預設資料。');
+        });
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
