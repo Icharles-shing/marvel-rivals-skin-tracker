@@ -40,3 +40,9 @@
 ## 中文皮膚名（2026-12-30）
 
 470 款皮膚名已翻譯成繁體中文並與英文名並列顯示（例如「紫晶魔姬 Amethyst Abyss」），由 DeepSeek Harness 翻譯、阿軒核對行數次序後匯入。已知官方譯名照用，其餘為貼近官方風格意譯，未必與遊戲內官方名完全一致。對照表存喺 catalog-zh.txt。
+
+## 非官方聲明
+
+呢個係非盈利嘅粉絲自製工具，與 Marvel 及網易無關，亦唔代表官方。《漫威爭鋒》（Marvel Rivals）及相關角色、皮膚名稱同其他知識產權，權利歸其權利方所有。呢個項目只用嚟記錄個人皮膚收藏，唔會用嚟盈利；如權利方認為任何內容需要移除，請聯絡倉庫擁有者，會即時配合處理。
+
+Unofficial fan-made, non-commercial project. Not affiliated with or endorsed by Marvel or NetEase. Marvel Rivals and all related character and skin names are the property of their respective owners.
