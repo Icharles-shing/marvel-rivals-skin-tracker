@@ -1231,6 +1231,39 @@ dialog.modal-small {
           </select>
         </label>
         <label class="field-inline">
+          <span>活動／來源</span>
+          <select id="sourceFilter">
+            <option value="">全部來源</option>
+            <option value="商城">商城</option>
+            <option value="S0 戰令">S0 戰令</option>
+            <option value="S1 戰令">S1 戰令</option>
+            <option value="S2 戰令">S2 戰令</option>
+            <option value="S3 戰令">S3 戰令</option>
+            <option value="S4 戰令">S4 戰令</option>
+            <option value="S5 戰令">S5 戰令</option>
+            <option value="S6 戰令">S6 戰令</option>
+            <option value="S7 戰令">S7 戰令</option>
+            <option value="S8 戰令">S8 戰令</option>
+            <option value="S9 戰令">S9 戰令</option>
+            <option value="S10 戰令">S10 戰令</option>
+            <option value="S11 戰令">S11 戰令</option>
+            <option value="活動獎勵">活動獎勵</option>
+            <option value="皮膚幣兌換">皮膚幣兌換</option>
+            <option value="新上架">新上架（2026年12月25日）</option>
+            <option value="其他／未註明">其他／未註明</option>
+          </select>
+        </label>
+        <label class="field-inline">
+          <span>主題</span>
+          <select id="themeFilter">
+            <option value="">全部主題</option>
+            <option value="夏日">夏日</option>
+            <option value="冬日節日">冬日節日</option>
+            <option value="電競隊伍">電競隊伍</option>
+            <option value="電影聯名">電影聯名</option>
+          </select>
+        </label>
+        <label class="field-inline">
           <span>排序</span>
           <select id="sortSelect">
             <option value="default">預設次序</option>
@@ -1429,6 +1462,8 @@ dialog.modal-small {
     statusFilter: document.getElementById('statusFilter'),
     heroFilter: document.getElementById('heroFilter'),
     rarityFilter: document.getElementById('rarityFilter'),
+    sourceFilter: document.getElementById('sourceFilter'),
+    themeFilter: document.getElementById('themeFilter'),
     loadMoreBtn: document.getElementById('loadMoreBtn'),
     sortSelect: document.getElementById('sortSelect'),
     resultCount: document.getElementById('resultCount'),
@@ -2414,19 +2449,43 @@ dialog.modal-small {
     return 0;
   }
 
+  function entrySource(entry) {
+    var note = entry.notes || '';
+    var m = note.match(/第\s*(\d+)\s*賽季戰令/);
+    if (m) return 'S' + m[1] + ' 戰令';
+    if (note.indexOf('活動獎勵') !== -1) return '活動獎勵';
+    if (note.indexOf('皮膚幣') !== -1) return '皮膚幣兌換';
+    if (note.indexOf('2026 年 12 月 25 日上架') !== -1) return '新上架';
+    if (entry.price !== null && entry.price !== undefined && entry.price !== '') return '商城';
+    return '其他／未註明';
+  }
+  function entryThemes(entry) {
+    var skin = (entry.skin || '').toUpperCase();
+    var themes = [];
+    if (/SUMMER|COASTAL|SUNSHINE|BEACH|SEASIDE|OCEANIC|SEA SAMBA|STAR SWIMMER|SOUL SURFER|WHITE WAVE|WORTHY WAVES|馭浪|夏日/.test(skin)) themes.push('夏日');
+    if (/WINTER(?! SOLDIER)|HOLIDAY|JINGLE|SNOW|FROST|FROZEN|冬日|霜華|曼哈頓初雪/.test(skin)) themes.push('冬日節日');
+    if (/100 THIEVES|FLYQUEST|GEN\.G|NAVI|NRG SHOCK|REJECT|SENTINELS|SPACESTATION|TEAM HERETICS|TSM|VIRTUS\.PRO/.test(skin)) themes.push('電競隊伍');
+    if (/AVENGERS:|DOCTOR STRANGE IN|GUARDIANS OF THE GALAXY|BLACK PANTHER:|SPIDER-MAN:|THOR:|DEADPOOL & WOLVERINE|LOKI SEASON|X-MEN '97|FANTASTIC FOUR:|CAPTAIN AMERICA:|DAREDEVIL:|MARVEL COSMIC|MARVEL T|THUNDERBOLTS/.test(skin)) themes.push('電影聯名');
+    return themes;
+  }
+
   function renderList() {
     var query = el.searchInput.value.trim().toLowerCase();
     var statusVal = el.statusFilter.value;
     var heroVal = el.heroFilter.value;
     var rarityVal = el.rarityFilter.value;
+    var sourceVal = el.sourceFilter.value;
+    var themeVal = el.themeFilter.value;
     var sortVal = el.sortSelect.value;
 
     var filtered = entries.filter(function (entry) {
       if (statusVal && entry.status !== statusVal) return false;
       if (heroVal && entry.hero !== heroVal) return false;
       if (rarityVal && entry.rarity !== rarityVal) return false;
+      if (sourceVal && entrySource(entry) !== sourceVal) return false;
+      if (themeVal && entryThemes(entry).indexOf(themeVal) === -1) return false;
       if (query) {
-        var haystack = (entry.hero + ' ' + entry.skin).toLowerCase();
+        var haystack = (entry.hero + ' ' + entry.skin + ' ' + entrySource(entry) + ' ' + entryThemes(entry).join(' ')).toLowerCase();
         if (haystack.indexOf(query) === -1) return false;
       }
       return true;
@@ -2444,7 +2503,7 @@ dialog.modal-small {
       el.loadMoreBtn.textContent = '顯示更多（仲有 ' + (list.length - visible.length) + ' 件）';
     }
 
-    var hasFilters = Boolean(query || statusVal || heroVal || rarityVal);
+    var hasFilters = Boolean(query || statusVal || heroVal || rarityVal || sourceVal || themeVal);
     el.clearFiltersBtn.hidden = !hasFilters;
 
     if (list.length === 0) {
@@ -2477,6 +2536,8 @@ dialog.modal-small {
     el.statusFilter.value = '';
     el.heroFilter.value = '';
     el.rarityFilter.value = '';
+    el.sourceFilter.value = '';
+    el.themeFilter.value = '';
     el.sortSelect.value = 'default';
     visibleLimit = 120;
   }
@@ -2740,6 +2801,8 @@ dialog.modal-small {
     el.statusFilter.addEventListener('change', onFilterChange);
     el.heroFilter.addEventListener('change', onFilterChange);
     el.rarityFilter.addEventListener('change', onFilterChange);
+    el.sourceFilter.addEventListener('change', onFilterChange);
+    el.themeFilter.addEventListener('change', onFilterChange);
     el.sortSelect.addEventListener('change', onFilterChange);
     el.loadMoreBtn.addEventListener('click', function () { visibleLimit += 120; renderList(); });
     el.clearFiltersBtn.addEventListener('click', clearAllFilters);
