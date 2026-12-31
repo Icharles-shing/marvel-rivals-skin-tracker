@@ -1167,6 +1167,12 @@ dialog.modal-small {
 .hero-card{padding:18px 12px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--surface-2),var(--surface-3));color:var(--text);text-align:center}
 .hero-card:hover{border-color:var(--accent)}
 .hero-avatar{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;color:var(--accent-ink);background:var(--accent)}
+.event-card.clickable{cursor:pointer;text-align:left;width:100%;color:var(--text);font:inherit}
+.event-card.clickable:hover{border-color:var(--accent)}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.detail-box{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-3)}
+.detail-box h3{margin-top:0;color:var(--accent)}
+.back-btn{padding:9px 18px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);font-weight:800;cursor:pointer;margin-bottom:14px}
 .hero-detail{margin-top:16px;padding:20px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--surface-2)}
 </style>
 </head>
@@ -1212,7 +1218,7 @@ dialog.modal-small {
   <div class="entry-grid">
     <button type="button" class="entry-card" data-view="collection"><span class="num" id="homeTotal">470</span><div class="big">收集板塊 →</div><p>皮膚圖鑑、篩選、收藏狀態、預算小幫手、返場關注同分享卡。</p></button>
     <button type="button" class="entry-card" data-view="events"><span class="num">7</span><div class="big">限時服裝 →</div><p>限時返場同新皮膚，免費待領清單、截止倒數同領取方法。</p></button>
-    <button type="button" class="entry-card" data-view="activities"><span class="num">16</span><div class="big">活動 →</div><p>血獵、末日模式、杰夫冬日灑雪節等全部進行中活動、倒計時同即將上線。</p></button>
+    <button type="button" class="entry-card" data-view="activities"><span class="num">17</span><div class="big">活動 →</div><p>血獵、末日模式、杰夫冬日灑雪節等全部進行中活動、倒計時同即將上線。</p></button>
     <button type="button" class="entry-card" data-view="heroes"><span class="num">56</span><div class="big">英雄介紹 →</div><p>每位英雄頭像、技能介紹同背景故事，㩒入去睇。</p></button>
   </div>
 </section>
@@ -1226,7 +1232,7 @@ dialog.modal-small {
 </main></section>
 <section id="activitiesView" hidden><main>
   <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">EVENTS</p><h2 class="big-title">活動 <span class="gold">Events</span></h2><p class="muted-text">全部進行中活動，按截止時間排，倒計時即時更新，截止以北京時間 17:00 為準。</p>
-  <div id="activityList" class="event-grid" style="margin-top:14px"></div></section>
+  <p class="muted-text">㩒任何活動入詳情頁，睇可獲得藍幣、皮膚同領法。</p><div id="activityDetail" hidden></div><div id="activityList" class="event-grid" style="margin-top:14px"></div></section>
   <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">COMING SOON</p><h2 class="big-title">即將上線 <span class="gold">Coming Soon</span></h2><p class="muted-text">就嚟推出嘅賽季、新皮膚同戰令，倒數到上線時間（北京時間 17:00 為準）。</p>
   <div id="upcomingList" class="event-grid" style="margin-top:14px"></div></section>
 </main></section>
@@ -2986,27 +2992,28 @@ dialog.modal-small {
     {hero:'冬日好運飛鏢 Pop & Win',skin:'鋼鐵俠／白皇后／隱形女冬裝',deadline:'2027-01-22T10:00:00+08:00',how:'好運飛鏢抽取，保底前計好藍幣'}
   ];
   var ACTIVITIES=[
-    {name:"冬日禮遇 Winter Gift",desc:"時代廣場聖誕樹每日開禮盒共3次，隨機星際幣，首次送免費表情「冷靜一下」。",deadline:"2026-12-31T17:00:00+08:00",tag:"已結束"},
-    {name:"時代廣場跨年落球",desc:"跨年夜入時代廣場睇落球倒數，免費「New Year 2027」稱號。",deadline:"2027-01-01T17:00:00+08:00",tag:"進行中"},
-    {name:"Voices of Heroes",desc:"英雄心聲活動，喺時代廣場留下你同漫威爭鋒嘅故事。",deadline:"2027-01-07T17:00:00+08:00",tag:"進行中"},
-    {name:"Twitch 掉寶：雷神／月光騎士",desc:"睇 Twitch Drops 直播，雷神電影皮8小時、月光騎士4小時。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中"},
-    {name:"周年簽到 1900 藍幣",desc:"周年慶簽到活動，累計可領高達1900星際幣，登入就領。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中"},
-    {name:"杰夫冬日灑雪節",desc:"杰夫冬日模式同獎勵，玩灑雪模式拎冬日獎勵。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中"},
-    {name:"毀滅之日紀行模式",desc:"Path to Doomsday 末日模式，拆哨兵部件拎萬磁王等電影皮膚。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中"},
-    {name:"Festive Throwback 返場",desc:"節日返場系列延長，商城限時返場皮膚。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
-    {name:"血獵 Blood Hunt",desc:"PvE 血獵模式，刷惡夢難度同成就。更正：遊戲檔案顯示到1月15日，非永久。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
-    {name:"夜行者 Acts",desc:"夜行者 Acts 活動獎勵線。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
-    {name:"范戴因靈感矩陣（死侍）",desc:"銀河中心服裝店，死侍傳奇皮 Moment Stealer 活動商店兌換。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
-    {name:"惡靈電玩廳",desc:"六款街機小遊戲系列任務，收集印花額外拎400星際幣同稱號。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
-    {name:"Rivals Day",desc:"爭鋒節 Rivals Day 2026 周年慶活動。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
-    {name:"好運飛鏢冬日三皮",desc:"鋼鐵俠極寒戰甲、白皇后霜華名伶、隱形女曼哈頓初雪，好運飛鏢抽取。",deadline:"2027-01-22T17:00:00+08:00",tag:"進行中"},
-    {name:"Merry Winter Night",desc:"冬日活動獎勵線，包括格爾 Holiday Horror 免費皮。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中"},
-    {name:"毀滅之日事件（夜行者）",desc:"毀滅之日事件免費獎勵線，包括夜行者電影皮。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中"}
+    {name:"冬日禮遇 Winter Gift",desc:"時代廣場聖誕樹每日開禮盒共3次。",deadline:"2026-12-31T17:00:00+08:00",tag:"已結束",units:"隨機星際幣（藍幣），每盒數量隨機，最多開3次",skins:[["全英雄通用表情「冷靜一下」","免費","首次開禮盒額外獲得"]],play:"去時代廣場聖誕樹處，每日開一次冬日禮盒，共可開3次。"},
+    {name:"時代廣場跨年落球",desc:"跨年夜入時代廣場睇落球倒數。",deadline:"2027-01-01T17:00:00+08:00",tag:"進行中",units:"無（未公布藍幣獎勵）",skins:[["「New Year 2027」稱號","免費","跨年時段進入時代廣場參與落球儀式"]],play:"跨年夜進入時代廣場社交區，參與落球倒數儀式。"},
+    {name:"Voices of Heroes",desc:"英雄心聲活動，喺時代廣場留下你同漫威爭鋒嘅故事。",deadline:"2027-01-07T17:00:00+08:00",tag:"進行中",units:"未公布",skins:[],play:"喺時代廣場參與英雄心聲活動，留下故事。"},
+    {name:"Twitch 掉寶：雷神／月光騎士",desc:"睇 Twitch Drops 直播拎電影聯動皮膚。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中",units:"無",skins:[["雷神「復仇者聯盟：末日降臨」","免費","睇 Twitch Drops 直播8小時，或 TikTok LIVE 60分鐘"],["月光騎士「Will of Galacta」","免費","睇 Twitch Drops 直播4小時"]],play:"綁定帳號後觀看指定直播時長，喺掉寶頁面領取獎勵。"},
+    {name:"周年簽到 1900 藍幣",desc:"周年慶簽到活動，登入就領。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中",units:"累計高達 1900 星際幣（藍幣）",skins:[],play:"活動期間登入簽到，累計領取藍幣，記得喺截止前用晒限時藍幣。"},
+    {name:"第11賽季戰令 Battle Pass",desc:"第11賽季戰鬥通行證，隨賽季結束。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中",units:"免費線及豪華線均有藍幣獎勵（數量以遊戲內為準）",skins:[["鋼鐵俠「銀色百夫長 Silver Centurion」","免費線","戰令免費線獎勵，用時空幣兌換"],["奧創「復仇者奧創 Avenger Ultron」","免費線","戰令免費線獎勵，用時空幣兌換"],["豪華戰令限定皮膚","付費（豪華戰令）","購買豪華戰令後用時空幣兌換"]],play:"完成任務賺時空幣，喺戰令頁兌換獎勵；未用時空幣賽季結束會重置，豪華戰令可保留。"},
+    {name:"杰夫冬日灑雪節",desc:"杰夫冬日模式同獎勵。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中",units:"未公布（以遊戲內活動頁為準）",skins:[["杰夫冬日主題獎勵","免費","玩灑雪模式完成活動任務"]],play:"進入杰夫冬日灑雪模式，惡魔恐龍空降杰夫樂園，完成任務拎冬日獎勵。"},
+    {name:"毀滅之日紀行模式",desc:"Path to Doomsday 末日模式，組隊對抗哨兵機器人。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中",units:"無（未公布藍幣獎勵）",skins:[["萬磁王「復仇者聯盟：末日降臨」","免費","末日模式拆3個哨兵部件，一場搞掂"]],play:"15人合作PvE模式，組隊對抗末日博士嘅哨兵軍團。"},
+    {name:"Festive Throwback 返場",desc:"節日返場系列延長，商城限時返場皮膚。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中",units:"無（付費購買）",skins:[["節日返場系列皮膚","付費","商城限時返場購買，延長至1月15日"],["暴風女「馭浪女神」（升級傳奇）","付費／已擁有免費升級","商城返場，已擁有自動免費升級特效"]],play:"喺商城選購返場皮膚同禮包。"},
+    {name:"血獵 Blood Hunt",desc:"PvE 血獵模式。更正：遊戲檔案顯示到1月15日，非永久。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中",units:"有藍幣獎勵（數量以遊戲內為準）",skins:[["血獵活動獎勵皮膚","免費","刷血獵模式同成就解鎖"]],play:"PvE模式打吸血鬼，刷惡夢難度同成就拎獎勵。"},
+    {name:"夜行者 Acts",desc:"夜行者 Acts 活動獎勵線。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中",units:"有藍幣獎勵（數量以遊戲內為準）",skins:[["夜行者 Acts 獎勵","免費","完成活動任務"]],play:"完成夜行者主題活動任務，推進獎勵線。"},
+    {name:"范戴因靈感矩陣（死侍）",desc:"銀河中心服裝店，死侍傳奇皮活動商店兌換。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中",units:"無（用活動銀幣兌換）",skins:[["死侍「Moment Stealer」（傳奇）","免費","活動商店用銀幣兌換"]],play:"玩活動賺銀幣，喺范戴因靈感矩陣活動商店兌換獎勵。"},
+    {name:"惡靈電玩廳",desc:"六款街機小遊戲系列任務，收集印花。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中",units:"400 星際幣（藍幣）",skins:[["惡靈電玩廳稱號","免費","收集12個印花"]],play:"喺時代廣場玩六款街機小遊戲，收集印花換藍幣同稱號。"},
+    {name:"Rivals Day",desc:"爭鋒節 Rivals Day 2026 周年慶活動。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中",units:"未公布",skins:[],play:"周年慶主題活動，完成任務拎獎勵。"},
+    {name:"好運飛鏢冬日三皮",desc:"冬日三款皮膚好運飛鏢抽取。",deadline:"2027-01-22T17:00:00+08:00",tag:"進行中",units:"無（抽取要畀藍幣，保底800）",skins:[["鋼鐵俠「極寒戰甲」","付費（折扣抽取）","好運飛鏢抽取，折扣價入手"],["白皇后「霜華名伶」","付費（折扣抽取）","好運飛鏢抽取"],["隱形女「曼哈頓初雪」","付費（折扣抽取）","好運飛鏢抽取"]],play:"好運飛鏢玩法，逐抽折扣唔同，保底前計好藍幣。"},
+    {name:"Merry Winter Night",desc:"冬日活動獎勵線。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中",units:"未公布（以遊戲內為準）",skins:[["格爾「Holiday Horror」","免費","收集冬日鈴鐺推進獎勵線"],["李千歡／黑豹冬日皮膚","付費（豪華線）","活動豪華獎勵線"]],play:"完成任務收集鈴鐺，推進冬日獎勵線。"},
+    {name:"毀滅之日事件（夜行者）",desc:"毀滅之日事件獎勵線。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中",units:"未公布（以遊戲內為準）",skins:[["夜行者「復仇者聯盟：末日降臨」","免費","完成事件任務賺活動經驗"],["牌皇／雷光眼「復仇者聯盟：末日降臨」","付費（豪華線）","事件豪華獎勵線"]],play:"完成毀滅之日事件任務，賺活動經驗解鎖獎勵。"}
   ];
   var UPCOMING=[
-    {name:"鳳凰女黑皇后／潘妮／鐵拳新皮",desc:"鳳凰女「黑皇后 Black Queen」、潘妮·帕克、鐵拳新皮膚商城上架，付費購買。",deadline:"2027-01-01T17:00:00+08:00",tag:"即將上線"},
-    {name:"第12賽季「帝王歸來」",desc:"新賽季開始，末日博士 Doctor Doom 正式參戰，排位重置。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線"},
-    {name:"S12 戰令",desc:"第12賽季戰鬥通行證，隨新賽季上線，免費線有藍幣獎勵。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線"}
+    {name:"鳳凰女黑皇后／潘妮／鐵拳新皮",desc:"新皮膚商城上架。",deadline:"2027-01-01T17:00:00+08:00",tag:"即將上線",units:"無（付費購買）",skins:[["鳳凰女「黑皇后 Black Queen」","付費","商城禮包購買"],["潘妮·帕克新皮膚","付費","商城禮包購買"],["鐵拳新皮膚","付費","商城禮包購買"]],play:"上架後喺商城選購。"},
+    {name:"第12賽季「帝王歸來」",desc:"新賽季開始，末日博士正式參戰，排位重置。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線",units:"排位結算獎勵（以官方公布為準）",skins:[["第12賽季排位獎勵皮膚","免費（排位）","新賽季排位達標解鎖，詳情待公布"]],play:"新賽季更新後登入，末日博士加入英雄陣容。"},
+    {name:"S12 戰令",desc:"第12賽季戰鬥通行證，隨新賽季上線。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線",units:"免費線有藍幣獎勵（數量待公布）",skins:[["S12 戰令免費線皮膚","免費線","用時空幣兌換，詳情待公布"],["S12 豪華戰令皮膚","付費（豪華戰令）","購買豪華戰令後兌換"]],play:"隨第12賽季上線，完成任務賺時空幣兌換獎勵。"}
   ];
   var HERO_INFO={
     "亞當術士 Adam Warlock":{role:"戰略家",skill:"靈魂連結分擔傷害、復活隊友、宇宙能量輸出。",story:"由科學家「蜂巢」創造嘅人造完美生命，後嚟成為宇宙英雄，持有靈魂寶石，對抗瘋狂泰坦薩諾斯同自己嘅邪惡面 Magus。"},
@@ -3068,7 +3075,31 @@ dialog.modal-small {
     '末日博士 Doctor Doom':{role:'第12賽季新英雄（1月8日）',skill:'技能待官方公布，預計魔法加科技混合輸出。',story:'維克多·馮·杜姆，拉托維尼亞君主，天才科學家兼魔法師，神奇四俠宿敵，認為只有自己統治世界先有和平。'}
   };
   function card(e,badge){var ms=e.deadline?new Date(e.deadline)-new Date():null;return '<article class="event-card'+(ms!==null&&ms<=0?' expired':'')+'"><span class="watch-badge">'+badge+'</span><h3>'+esc(e.hero||e.name)+'</h3><p>'+esc(e.skin||e.desc)+'</p>'+(e.deadline?'<p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+'（北京時間）</p>':'<p class="countdown">永久開放</p>')+(e.how?'<p class="muted-text">'+esc(e.how)+'</p>':'')+'</article>'}
-  function renderActivities(){document.getElementById('activityList').innerHTML=ACTIVITIES.map(function(e){return card(e,e.tag)}).join('');var u=document.getElementById('upcomingList');if(u)u.innerHTML=UPCOMING.map(function(e){return card(e,e.tag)}).join('')}
+  function actCard(e,i,src){var ms=e.deadline?new Date(e.deadline)-new Date():null;return '<button type="button" class="event-card clickable'+(ms!==null&&ms<=0?' expired':'')+'" data-act="'+src+':'+i+'"><span class="watch-badge">'+esc(e.tag)+'</span><h3>'+esc(e.name)+'</h3><p>'+esc(e.desc)+'</p>'+(e.deadline?'<p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+'（北京時間）· 㩒入睇詳情 →</p>':'')+'</button>'}
+  function showActivityDetail(src,i){
+    var e=(src==='up'?UPCOMING:ACTIVITIES)[i];if(!e)return;
+    var ms=e.deadline?new Date(e.deadline)-new Date():null;
+    var skins=(e.skins&&e.skins.length)?e.skins.map(function(sk){return '<p><strong>'+esc(sk[0])+'</strong> <span class="watch-badge">'+esc(sk[1])+'</span><br><span class="muted-text">領法：'+esc(sk[2])+'</span></p>'}).join(''):'<p class="muted-text">無皮膚獎勵／未公布。</p>';
+    var d=document.getElementById('activityDetail');
+    d.innerHTML='<button type="button" class="back-btn" id="actBack">← 返回活動列表</button><h3 class="big-title">'+esc(e.name)+'</h3><p><span class="watch-badge">'+esc(e.tag)+'</span></p><p>'+esc(e.desc)+'</p>'
+      +(e.deadline?'<p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">'+(e.tag==='即將上線'?'上線':'截止')+'：'+e.deadline.slice(0,10)+' 17:00（北京時間）</p>':'')
+      +'<div class="detail-grid"><div class="detail-box"><h3>可獲得藍幣</h3><p>'+esc(e.units||'未公布')+'</p></div>'
+      +'<div class="detail-box"><h3>可獲得皮膚</h3>'+skins+'</div>'
+      +'<div class="detail-box"><h3>玩法簡介</h3><p>'+esc(e.play||e.desc)+'</p></div></div>';
+    d.hidden=false;
+    document.getElementById('activityList').hidden=true;
+    document.getElementById('upcomingList').hidden=true;
+    document.getElementById('actBack').addEventListener('click',function(){d.hidden=true;document.getElementById('activityList').hidden=false;document.getElementById('upcomingList').hidden=false;window.scrollTo({top:0})});
+    window.scrollTo({top:0});
+  }
+  function renderActivities(){
+    document.getElementById('activityDetail').hidden=true;
+    var al=document.getElementById('activityList');al.hidden=false;
+    al.innerHTML=ACTIVITIES.map(function(e,i){return actCard(e,i,'act')}).join('');
+    var u=document.getElementById('upcomingList');u.hidden=false;
+    u.innerHTML=UPCOMING.map(function(e,i){return actCard(e,i,'up')}).join('');
+    document.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.act.split(':');showActivityDetail(p[0],+p[1])})});
+  }
   function renderHeroes(){
     var counts={};loadEntries().forEach(function(e){counts[e.hero]=(counts[e.hero]||0)+1});
     var names=Object.keys(counts).sort();
