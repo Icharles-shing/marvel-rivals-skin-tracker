@@ -1161,6 +1161,13 @@ dialog.modal-small {
 .watch-badge{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,194,71,.15);color:#ffe4a8;font-size:.78rem;font-weight:700}
 .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 #shareCanvas{max-width:100%;border-radius:14px;border:1px solid var(--line);margin-top:14px}
+.big-title{font-size:clamp(1.9rem,6vw,3.2rem);font-weight:900;line-height:1.05;margin:8px 0 4px;text-transform:uppercase}
+.big-title .gold{color:var(--accent)}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.hero-card{padding:18px 12px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--surface-2),var(--surface-3));color:var(--text);text-align:center}
+.hero-card:hover{border-color:var(--accent)}
+.hero-avatar{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;color:var(--accent-ink);background:var(--accent)}
+.hero-detail{margin-top:16px;padding:20px;border:1px solid var(--accent);border-radius:var(--radius);background:var(--surface-2)}
 </style>
 </head>
 <body>
@@ -1175,7 +1182,7 @@ dialog.modal-small {
       </div>
     </div>
 
-    <nav class="top-nav" aria-label="主導航"><button type="button" data-view="home" class="active">主頁</button><button type="button" data-view="collection">收集板塊</button><button type="button" data-view="events">活動板塊</button></nav>
+    <nav class="top-nav" aria-label="主導航"><button type="button" data-view="home" class="active">主頁</button><button type="button" data-view="collection">收集板塊</button><button type="button" data-view="events">限時服裝</button><button type="button" data-view="activities">活動</button><button type="button" data-view="heroes">英雄介紹</button></nav>
     <section class="stats" aria-label="收藏摘要">
       <article class="stat-card">
         <span class="stat-label">已擁有數量</span>
@@ -1201,17 +1208,29 @@ dialog.modal-small {
 <section id="homeView" class="hero-home">
   <p class="kicker">MARVEL RIVALS · SKIN TRACKER</p>
   <h2>Every Hero.<br>Every Skin.<br><span class="gold">Track Yours.</span></h2>
-  <p>470 款傳奇同史詩皮膚圖鑑，收藏、想要、等返場一次過管；活動板塊有免費皮膚待領清單同截止倒數，唔怕錯過。</p>
+  <p>470 款傳奇同史詩皮膚圖鑑，收藏、想要、等返場一次過管；限時服裝有返場同新皮膚倒數，活動板塊睇緊進行中活動，英雄介紹查技能背景，唔怕錯過。</p>
   <div class="entry-grid">
     <button type="button" class="entry-card" data-view="collection"><span class="num" id="homeTotal">470</span><div class="big">收集板塊 →</div><p>皮膚圖鑑、篩選、收藏狀態、預算小幫手、返場關注同分享卡。</p></button>
-    <button type="button" class="entry-card" data-view="events"><span class="num">7</span><div class="big">活動板塊 →</div><p>免費皮膚待領清單、截止倒數同領取方法，最快 1 月 8 號截止。</p></button>
+    <button type="button" class="entry-card" data-view="events"><span class="num">7</span><div class="big">限時服裝 →</div><p>限時返場同新皮膚，免費待領清單、截止倒數同領取方法。</p></button>
+    <button type="button" class="entry-card" data-view="activities"><span class="num">5</span><div class="big">活動 →</div><p>血獵、末日模式、杰夫冬日灑雪節等進行中活動同倒計時。</p></button>
+    <button type="button" class="entry-card" data-view="heroes"><span class="num">56</span><div class="big">英雄介紹 →</div><p>每位英雄頭像、技能介紹同背景故事，㩒入去睇。</p></button>
   </div>
 </section>
 <section id="eventsView" hidden><main>
-  <section class="panel"><div class="panel-head"><h2>免費皮膚待領清單</h2><p>截止時間為北京時間 17:00，倒數即時更新。領到記得返收集板塊改狀態做「已擁有」。</p></div>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">LIMITED COSTUMES</p><h2 class="big-title">限時返場 <span class="gold">Returning</span></h2><p class="muted-text">返場中同即將離開嘅限時皮膚，截止北京時間 17:00，倒數即時更新。</p>
+  <div id="returnList" class="event-grid" style="margin-top:14px"></div></section>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">NEW COSTUMES</p><h2 class="big-title">新皮膚 <span class="gold">New Skins</span></h2><p class="muted-text">新上架同免費可領新皮膚，領到記得返收集板塊改狀態做「已擁有」。</p>
   <div id="eventList" class="event-grid" style="margin-top:14px"></div></section>
   <section class="panel"><div class="panel-head"><h2>返場追蹤</h2><p>收集板塊標做「想要／等返場」嘅皮膚會自動列喺度關注；有返場消息時每日監察會更新狀態做「返場中」。</p></div>
   <div id="watchList" style="margin-top:12px"></div></section>
+</main></section>
+<section id="activitiesView" hidden><main>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">EVENTS</p><h2 class="big-title">活動 <span class="gold">Events</span></h2><p class="muted-text">而家進行緊嘅活動，按截止時間排，倒計時即時更新；永久活動無倒數。</p>
+  <div id="activityList" class="event-grid" style="margin-top:14px"></div></section>
+</main></section>
+<section id="heroesView" hidden><main>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">HEROES</p><h2 class="big-title">英雄介紹 <span class="gold">Heroes</span></h2><p class="muted-text">56 位英雄，㩒頭像睇技能介紹同背景故事。</p>
+  <div id="heroDetail"></div><div id="heroGrid" class="hero-grid"></div></section>
 </main></section>
 <div id="collectionView" hidden>
 <main>
@@ -2953,10 +2972,46 @@ dialog.modal-small {
   function esc(v){return String(v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function fmt(ms){if(ms<=0)return '已截止';var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;return '剩 '+d+' 日 '+h+' 時 '+m+' 分 '+sec+' 秒'}
   function renderEvents(){
+    document.getElementById('returnList').innerHTML=RETURNING.map(function(e){return card(e,'限時返場')}).join('');
     document.getElementById('eventList').innerHTML=EVENTS.map(function(e){
       var ms=new Date(e.deadline)-new Date();
       return '<article class="event-card'+(ms<=0?' expired':'')+'"><span class="watch-badge">免費可領</span><h3>'+esc(e.hero)+'</h3><p>'+esc(e.skin)+'</p><p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+' 17:00（北京時間）<br>領法：'+esc(e.how)+'</p></article>';
     }).join('');
+  }
+  var RETURNING=[
+    {hero:'暴風女 Storm',skin:'馭浪女神（升級傳奇）',deadline:'2027-01-15T10:00:00+08:00',how:'商城返場，已擁有自動免費升級特效'},
+    {hero:'Festive Throwback',skin:'節日返場系列',deadline:'2027-01-15T10:00:00+08:00',how:'商城限時返場，延長至 1 月 15 號'},
+    {hero:'冬日好運飛鏢 Pop & Win',skin:'鋼鐵俠／白皇后／隱形女冬裝',deadline:'2027-01-22T10:00:00+08:00',how:'好運飛鏢抽取，保底前計好藍幣'}
+  ];
+  var ACTIVITIES=[
+    {name:'冬日禮遇 Winter Gift',desc:'時代廣場聖誕樹開禮盒，隨機星際幣加免費表情「冷靜一下」。',deadline:'2026-12-31T16:59:00+08:00',tag:'已結束'},
+    {name:'杰夫冬日灑雪節',desc:'杰夫冬日模式同獎勵，玩模式拎冬日獎勵。',deadline:'2027-01-14T17:00:00+08:00',tag:'進行中'},
+    {name:'復仇者聯盟：末日降臨（末日模式）',desc:'Path to Doomsday，拆哨兵部件拎萬磁王等電影皮膚。',deadline:'2027-01-28T17:00:00+08:00',tag:'進行中'},
+    {name:'Merry Winter Night',desc:'冬日活動獎勵線，包括格爾 Holiday Horror。',deadline:'2027-01-28T17:00:00+08:00',tag:'進行中'},
+    {name:'血獵 Blood Hunt',desc:'永久 PvE 模式，刷惡夢難度同成就，唔使趕截止。',deadline:null,tag:'永久'}
+  ];
+  var HERO_INFO={
+    '雷光眼 Cyclops':{role:'決鬥者',skill:'鐳射眼光束、衝擊爆發、近身格擋；大招全屏鐳射掃射。',story:'X 戰警領袖史考特·桑瑪斯，雙眼射出衝擊光束，靠紅寶石眼鏡控制。'},
+    '陸行鯊杰夫 Jeff':{role:'戰略家',skill:'噴水治療、泡泡加速、潛地移動；大招吞下範圍內敵我再吐出。',story:'陸行鯊寶寶，可愛外表下係團隊治療核心。'},
+    '末日博士 Doctor Doom':{role:'第12賽季新英雄（1月8日）',skill:'技能待官方公布，預計魔法加科技混合輸出。',story:'拉托維尼亞君主維克多·馮·杜姆，第12賽季「帝王歸來」主角。'},
+    '蜘蛛俠 Spider-Man':{role:'決鬥者',skill:'蛛絲擺盪、連擊、標記爆發；大招範圍蛛網控制。',story:'彼得·帕克，紐約好鄰居。'},
+    '鋼鐵俠 Iron Man':{role:'決鬥者',skill:'飛行、脈衝炮、飛彈齊射；大招脈衝炮轟擊。',story:'東尼·史達克，復仇者創始成員。'},
+    '鳳凰女 Phoenix':{role:'決鬥者',skill:'鳳凰之力火焰、瞬移、爆發；大招鳳凰降臨。',story:'琴·格蕾，鳳凰之力宿主，黑皇后皮膚即將上架。'}
+  };
+  function card(e,badge){var ms=e.deadline?new Date(e.deadline)-new Date():null;return '<article class="event-card'+(ms!==null&&ms<=0?' expired':'')+'"><span class="watch-badge">'+badge+'</span><h3>'+esc(e.hero||e.name)+'</h3><p>'+esc(e.skin||e.desc)+'</p>'+(e.deadline?'<p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+'（北京時間）</p>':'<p class="countdown">永久開放</p>')+(e.how?'<p class="muted-text">'+esc(e.how)+'</p>':'')+'</article>'}
+  function renderActivities(){document.getElementById('activityList').innerHTML=ACTIVITIES.map(function(e){return card(e,e.tag)}).join('')}
+  function renderHeroes(){
+    var counts={};loadEntries().forEach(function(e){counts[e.hero]=(counts[e.hero]||0)+1});
+    var names=Object.keys(counts).sort();
+    if(!names.length)names=Object.keys(HERO_INFO);
+    document.getElementById('heroGrid').innerHTML=names.map(function(n){
+      return '<button type="button" class="hero-card" data-hero="'+esc(n)+'"><div class="hero-avatar">'+esc(n.charAt(0))+'</div><strong>'+esc(n)+'</strong><p class="muted-text">'+(counts[n]||0)+' 款皮膚</p></button>';
+    }).join('');
+    document.querySelectorAll('[data-hero]').forEach(function(b){b.addEventListener('click',function(){
+      var n=b.dataset.hero,info=HERO_INFO[n]||{role:'待補充',skill:'技能介紹待補充。',story:'背景故事待補充。'};
+      document.getElementById('heroDetail').innerHTML='<div class="hero-detail"><h3>'+esc(n)+'</h3><p><span class="watch-badge">'+esc(info.role)+'</span></p><p><strong>技能：</strong>'+esc(info.skill)+'</p><p><strong>背景：</strong>'+esc(info.story)+'</p></div>';
+      window.scrollTo({top:0,behavior:'smooth'});
+    })});
   }
   function loadEntries(){try{var p=JSON.parse(localStorage.getItem('marvel-rivals-skin-tracker-v1')||'{}');return p.entries||[]}catch(e){return[]}}
   function renderWatch(){
@@ -2966,9 +3021,9 @@ dialog.modal-small {
     }).join(''):'<p class="muted-text">未有關注皮膚。去收集板塊將心水皮膚標做「想要」或「等返場」，就會列喺度。</p>';
   }
   function show(view){
-    ['home','collection','events'].forEach(function(v){document.getElementById(v+'View').hidden=v!==view});
+    ['home','collection','events','activities','heroes'].forEach(function(v){document.getElementById(v+'View').hidden=v!==view});
     document.querySelectorAll('[data-view]').forEach(function(b){if(b.closest('.top-nav'))b.classList.toggle('active',b.dataset.view===view)});
-    if(view==='events'){renderEvents();renderWatch()}
+    if(view==='events'){renderEvents();renderWatch()} if(view==='activities')renderActivities(); if(view==='heroes')renderHeroes();
     window.scrollTo({top:0});
   }
   document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view)})});
