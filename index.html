@@ -1137,6 +1137,30 @@ dialog.modal-small {
     transform: none;
   }
 }
+
+/* Home / Events / Share (2026-12-31 upgrade) */
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.top-nav button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-3);color:var(--text);font-weight:700}
+.top-nav button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero-home{max-width:1120px;margin:0 auto;padding:42px 16px 10px}
+.hero-home .kicker{color:var(--accent);font-weight:800;letter-spacing:.18em;font-size:.75rem}
+.hero-home h2{font-size:clamp(2.4rem,8vw,4.6rem);line-height:.98;margin:10px 0;font-weight:900;text-transform:uppercase}
+.hero-home h2 .gold{color:var(--accent)}
+.hero-home p{color:var(--muted);max-width:640px}
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.entry-card{text-align:left;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--surface-2),var(--surface-3));color:var(--text)}
+.entry-card:hover{border-color:var(--accent)}
+.entry-card .big{font-size:1.6rem;font-weight:900}
+.entry-card .num{color:var(--accent);font-size:2rem;font-weight:900}
+.entry-card p{color:var(--muted);margin:6px 0 0}
+.event-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.event-card{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,var(--surface-2),var(--surface-3))}
+.event-card.expired{opacity:.45}
+.event-card h3{margin:4px 0}
+.countdown{color:var(--accent);font-weight:900;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.watch-badge{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,194,71,.15);color:#ffe4a8;font-size:.78rem;font-weight:700}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#shareCanvas{max-width:100%;border-radius:14px;border:1px solid var(--line);margin-top:14px}
 </style>
 </head>
 <body>
@@ -1151,6 +1175,7 @@ dialog.modal-small {
       </div>
     </div>
 
+    <nav class="top-nav" aria-label="主導航"><button type="button" data-view="home" class="active">主頁</button><button type="button" data-view="collection">收集板塊</button><button type="button" data-view="events">活動板塊</button></nav>
     <section class="stats" aria-label="收藏摘要">
       <article class="stat-card">
         <span class="stat-label">已擁有數量</span>
@@ -1172,6 +1197,23 @@ dialog.modal-small {
   </div>
 </header>
 
+
+<section id="homeView" class="hero-home">
+  <p class="kicker">MARVEL RIVALS · SKIN TRACKER</p>
+  <h2>Every Hero.<br>Every Skin.<br><span class="gold">Track Yours.</span></h2>
+  <p>470 款傳奇同史詩皮膚圖鑑，收藏、想要、等返場一次過管；活動板塊有免費皮膚待領清單同截止倒數，唔怕錯過。</p>
+  <div class="entry-grid">
+    <button type="button" class="entry-card" data-view="collection"><span class="num" id="homeTotal">470</span><div class="big">收集板塊 →</div><p>皮膚圖鑑、篩選、收藏狀態、預算小幫手、返場關注同分享卡。</p></button>
+    <button type="button" class="entry-card" data-view="events"><span class="num">7</span><div class="big">活動板塊 →</div><p>免費皮膚待領清單、截止倒數同領取方法，最快 1 月 8 號截止。</p></button>
+  </div>
+</section>
+<section id="eventsView" hidden><main>
+  <section class="panel"><div class="panel-head"><h2>免費皮膚待領清單</h2><p>截止時間為北京時間 17:00，倒數即時更新。領到記得返收集板塊改狀態做「已擁有」。</p></div>
+  <div id="eventList" class="event-grid" style="margin-top:14px"></div></section>
+  <section class="panel"><div class="panel-head"><h2>返場追蹤</h2><p>收集板塊標做「想要／等返場」嘅皮膚會自動列喺度關注；有返場消息時每日監察會更新狀態做「返場中」。</p></div>
+  <div id="watchList" style="margin-top:12px"></div></section>
+</main></section>
+<div id="collectionView" hidden>
 <main>
   <section class="panel budget-panel" aria-labelledby="budgetTitle">
     <div class="panel-head">
@@ -1294,6 +1336,12 @@ dialog.modal-small {
     </div>
   </section>
 
+  
+  <section class="panel" aria-labelledby="shareTitle">
+    <div class="panel-head"><h2 id="shareTitle">收藏分享卡</h2><p>一鍵生成收藏進度圖，下載後分享畀朋友曬。</p></div>
+    <div class="share-row"><button id="shareBtn" class="btn btn-primary" type="button">生成分享卡</button><a id="shareDownload" class="btn" download="marvel-rivals-collection.png" hidden>下載圖片</a></div>
+    <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+  </section>
   <section class="panel data-panel" aria-labelledby="dataTitle">
     <div>
       <h2 id="dataTitle">資料管理</h2>
@@ -1307,6 +1355,7 @@ dialog.modal-small {
     </div>
   </section>
 </main>
+</div>
 
 <footer class="app-footer">
   純離線單檔小工具 · 所有資料只留喺你部機嘅瀏覽器 · 無任何外部資源<br>
@@ -1426,7 +1475,7 @@ dialog.modal-small {
   // On load, a newer seed version merges into saved data: new seed entries
   // are added and news fields refresh, while the user's own entries,
   // balances, deleted seeds, and 已擁有/已放棄 statuses are preserved.
-  var SEED_VERSION = 4;
+  var SEED_VERSION = 5;
   var STATUSES = ['未收藏', '已擁有', '想要', '等返場', '返場中', '免費可領', '已放棄'];
   var CURRENCIES = ['星際幣', '藍幣', '人民幣', '免費'];
   var BUDGET_STATUSES = ['想要', '等返場', '返場中', '免費可領'];
@@ -2102,9 +2151,9 @@ dialog.modal-small {
   function seedEntries() {
     var tracked = [
       {
-        id: 'seed-2', hero: '鳳凰女 Phoenix', skin: '黑皇后', status: '想要', rarity: '傳奇',
-        price: null, currency: '星際幣', referencePrice: false, deadline: '2027-01-01',
-        priority: 4, notes: '預計上架日期，留意官方消息', sourceUrl: ''
+        id: 'seed-2', hero: '鳳凰女 Phoenix', skin: '黑皇后 Black Queen', status: '想要', rarity: '傳奇',
+        price: null, currency: '星際幣', referencePrice: false, deadline: '',
+        priority: 4, notes: '官方預告已於 2026-12-29 公布；2027-01-01 10:00（Asia/Shanghai，02:00 UTC）商城上架，未公布下架日期，價格未公布。傳奇級資料來自 Miller 經 RivalsBase 轉述，未經官方文字確認。', sourceUrl: 'https://rivalsbase.com/blog/marvel-rivals-skins-phoenix-black-queen-peni-parker-matsuri-mech-iron-fist-paws-of-iron'
       },
       {
         id: 'seed-3', hero: '暴風女 Storm', skin: '馭浪女神', status: '返場中', rarity: '',
@@ -2887,6 +2936,68 @@ dialog.modal-small {
   }
 
   init();
+})();
+</script>
+
+<script>
+(function(){
+  var EVENTS=[
+    {hero:'雷神 Thor',skin:'復仇者聯盟：末日降臨',deadline:'2027-01-08T17:00:00+08:00',how:'睇 Twitch Drops 直播 8 小時，或 TikTok LIVE 60 分鐘'},
+    {hero:'月光騎士 Moon Knight',skin:'Will of Galacta',deadline:'2027-01-08T17:00:00+08:00',how:'睇 Twitch Drops 直播 4 小時'},
+    {hero:'德古拉 Dracula',skin:'Immortal Scourge',deadline:'2027-01-08T17:00:00+08:00',how:'排位打到黃金（Gold）'},
+    {hero:'萬磁王 Magneto',skin:'復仇者聯盟：末日降臨',deadline:'2027-01-14T17:00:00+08:00',how:'末日模式拆 3 個哨兵部件，一場搞掂'},
+    {hero:'死侍 Deadpool',skin:'Moment Stealer（傳奇）',deadline:'2027-01-21T17:00:00+08:00',how:'活動商店用銀幣兌換'},
+    {hero:'夜行者 Nightcrawler',skin:'復仇者聯盟：末日降臨',deadline:'2027-01-28T17:00:00+08:00',how:'末日活動免費獎勵線'},
+    {hero:'格爾 Gorr',skin:'Holiday Horror',deadline:'2027-01-28T17:00:00+08:00',how:'冬日活動 Merry Winter Night'}
+  ];
+  function esc(v){return String(v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(ms){if(ms<=0)return '已截止';var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;return '剩 '+d+' 日 '+h+' 時 '+m+' 分 '+sec+' 秒'}
+  function renderEvents(){
+    document.getElementById('eventList').innerHTML=EVENTS.map(function(e){
+      var ms=new Date(e.deadline)-new Date();
+      return '<article class="event-card'+(ms<=0?' expired':'')+'"><span class="watch-badge">免費可領</span><h3>'+esc(e.hero)+'</h3><p>'+esc(e.skin)+'</p><p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+' 17:00（北京時間）<br>領法：'+esc(e.how)+'</p></article>';
+    }).join('');
+  }
+  function loadEntries(){try{var p=JSON.parse(localStorage.getItem('marvel-rivals-skin-tracker-v1')||'{}');return p.entries||[]}catch(e){return[]}}
+  function renderWatch(){
+    var list=loadEntries().filter(function(e){return ['想要','等返場','返場中'].indexOf(e.status)>=0});
+    document.getElementById('watchList').innerHTML=list.length?list.map(function(e){
+      return '<p><span class="watch-badge">'+esc(e.status)+'</span> <strong>'+esc(e.hero)+'</strong> · '+esc(e.skin)+(e.deadline?' <span class="muted-text">截止 '+esc(e.deadline)+'</span>':' <span class="muted-text">未有返場日期，關注中</span>')+'</p>';
+    }).join(''):'<p class="muted-text">未有關注皮膚。去收集板塊將心水皮膚標做「想要」或「等返場」，就會列喺度。</p>';
+  }
+  function show(view){
+    ['home','collection','events'].forEach(function(v){document.getElementById(v+'View').hidden=v!==view});
+    document.querySelectorAll('[data-view]').forEach(function(b){if(b.closest('.top-nav'))b.classList.toggle('active',b.dataset.view===view)});
+    if(view==='events'){renderEvents();renderWatch()}
+    window.scrollTo({top:0});
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view)})});
+  setInterval(function(){document.querySelectorAll('.countdown').forEach(function(el){el.textContent=fmt(new Date(el.dataset.deadline)-new Date())})},1000);
+  var total=loadEntries().length; if(total)document.getElementById('homeTotal').textContent=total;
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    var entries=loadEntries();
+    var owned=entries.filter(function(e){return e.status==='已擁有'}).length;
+    var wanted=entries.filter(function(e){return ['想要','等返場','返場中'].indexOf(e.status)>=0}).length;
+    var pct=entries.length?Math.round(owned/entries.length*100):0;
+    var c=document.getElementById('shareCanvas'),x=c.getContext('2d');
+    x.fillStyle='#0b0e14';x.fillRect(0,0,1080,1350);
+    x.fillStyle='#ffc247';x.fillRect(0,0,1080,14);
+    x.fillStyle='#f2f5fc';x.font='900 72px sans-serif';x.fillText('漫威爭鋒',80,180);
+    x.fillStyle='#ffc247';x.fillText('皮膚收藏進度',80,270);
+    x.fillStyle='#9aa8c4';x.font='36px sans-serif';x.fillText('MARVEL RIVALS · SKIN COLLECTION',80,340);
+    x.fillStyle='#f2f5fc';x.font='900 200px sans-serif';x.fillText(pct+'%',80,600);
+    x.font='44px sans-serif';
+    x.fillText('已擁有 '+owned+' / '+entries.length+' 款',80,720);
+    x.fillText('想要／等返場 '+wanted+' 款',80,800);
+    x.fillStyle='#2b3752';x.fillRect(80,880,920,36);
+    x.fillStyle='#ffc247';x.fillRect(80,880,920*pct/100,36);
+    var top=entries.filter(function(e){return e.status==='已擁有'}).slice(0,5);
+    x.fillStyle='#9aa8c4';x.font='36px sans-serif';
+    top.forEach(function(e,i){x.fillText('★ '+e.hero+' · '+e.skin,80,1010+i*58)});
+    x.fillStyle='#5b6b8c';x.font='28px sans-serif';x.fillText('非官方粉絲自製 · 漫威爭鋒皮膚收藏追蹤器',80,1280);
+    c.hidden=false;
+    var a=document.getElementById('shareDownload');a.href=c.toDataURL('image/png');a.hidden=false;
+  });
 })();
 </script>
 </body>
