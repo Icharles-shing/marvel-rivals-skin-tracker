@@ -1212,7 +1212,7 @@ dialog.modal-small {
   <div class="entry-grid">
     <button type="button" class="entry-card" data-view="collection"><span class="num" id="homeTotal">470</span><div class="big">收集板塊 →</div><p>皮膚圖鑑、篩選、收藏狀態、預算小幫手、返場關注同分享卡。</p></button>
     <button type="button" class="entry-card" data-view="events"><span class="num">7</span><div class="big">限時服裝 →</div><p>限時返場同新皮膚，免費待領清單、截止倒數同領取方法。</p></button>
-    <button type="button" class="entry-card" data-view="activities"><span class="num">5</span><div class="big">活動 →</div><p>血獵、末日模式、杰夫冬日灑雪節等進行中活動同倒計時。</p></button>
+    <button type="button" class="entry-card" data-view="activities"><span class="num">16</span><div class="big">活動 →</div><p>血獵、末日模式、杰夫冬日灑雪節等全部進行中活動、倒計時同即將上線。</p></button>
     <button type="button" class="entry-card" data-view="heroes"><span class="num">56</span><div class="big">英雄介紹 →</div><p>每位英雄頭像、技能介紹同背景故事，㩒入去睇。</p></button>
   </div>
 </section>
@@ -1225,11 +1225,13 @@ dialog.modal-small {
   <div id="watchList" style="margin-top:12px"></div></section>
 </main></section>
 <section id="activitiesView" hidden><main>
-  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">EVENTS</p><h2 class="big-title">活動 <span class="gold">Events</span></h2><p class="muted-text">而家進行緊嘅活動，按截止時間排，倒計時即時更新；永久活動無倒數。</p>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">EVENTS</p><h2 class="big-title">活動 <span class="gold">Events</span></h2><p class="muted-text">全部進行中活動，按截止時間排，倒計時即時更新，截止以北京時間 17:00 為準。</p>
   <div id="activityList" class="event-grid" style="margin-top:14px"></div></section>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">COMING SOON</p><h2 class="big-title">即將上線 <span class="gold">Coming Soon</span></h2><p class="muted-text">就嚟推出嘅賽季、新皮膚同戰令，倒數到上線時間（北京時間 17:00 為準）。</p>
+  <div id="upcomingList" class="event-grid" style="margin-top:14px"></div></section>
 </main></section>
 <section id="heroesView" hidden><main>
-  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">HEROES</p><h2 class="big-title">英雄介紹 <span class="gold">Heroes</span></h2><p class="muted-text">56 位英雄，㩒頭像睇技能介紹同背景故事。</p>
+  <section class="panel"><p class="kicker" style="color:var(--accent);font-weight:800;letter-spacing:.18em">HEROES</p><h2 class="big-title">英雄介紹 <span class="gold">Heroes</span></h2><p class="muted-text">56 位英雄，㩒頭像睇技能介紹同漫威原作故事背景。</p>
   <div id="heroDetail"></div><div id="heroGrid" class="hero-grid"></div></section>
 </main></section>
 <div id="collectionView" hidden>
@@ -2984,22 +2986,89 @@ dialog.modal-small {
     {hero:'冬日好運飛鏢 Pop & Win',skin:'鋼鐵俠／白皇后／隱形女冬裝',deadline:'2027-01-22T10:00:00+08:00',how:'好運飛鏢抽取，保底前計好藍幣'}
   ];
   var ACTIVITIES=[
-    {name:'冬日禮遇 Winter Gift',desc:'時代廣場聖誕樹開禮盒，隨機星際幣加免費表情「冷靜一下」。',deadline:'2026-12-31T16:59:00+08:00',tag:'已結束'},
-    {name:'杰夫冬日灑雪節',desc:'杰夫冬日模式同獎勵，玩模式拎冬日獎勵。',deadline:'2027-01-14T17:00:00+08:00',tag:'進行中'},
-    {name:'復仇者聯盟：末日降臨（末日模式）',desc:'Path to Doomsday，拆哨兵部件拎萬磁王等電影皮膚。',deadline:'2027-01-28T17:00:00+08:00',tag:'進行中'},
-    {name:'Merry Winter Night',desc:'冬日活動獎勵線，包括格爾 Holiday Horror。',deadline:'2027-01-28T17:00:00+08:00',tag:'進行中'},
-    {name:'血獵 Blood Hunt',desc:'永久 PvE 模式，刷惡夢難度同成就，唔使趕截止。',deadline:null,tag:'永久'}
+    {name:"冬日禮遇 Winter Gift",desc:"時代廣場聖誕樹每日開禮盒共3次，隨機星際幣，首次送免費表情「冷靜一下」。",deadline:"2026-12-31T17:00:00+08:00",tag:"已結束"},
+    {name:"時代廣場跨年落球",desc:"跨年夜入時代廣場睇落球倒數，免費「New Year 2027」稱號。",deadline:"2027-01-01T17:00:00+08:00",tag:"進行中"},
+    {name:"Voices of Heroes",desc:"英雄心聲活動，喺時代廣場留下你同漫威爭鋒嘅故事。",deadline:"2027-01-07T17:00:00+08:00",tag:"進行中"},
+    {name:"Twitch 掉寶：雷神／月光騎士",desc:"睇 Twitch Drops 直播，雷神電影皮8小時、月光騎士4小時。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中"},
+    {name:"周年簽到 1900 藍幣",desc:"周年慶簽到活動，累計可領高達1900星際幣，登入就領。",deadline:"2027-01-08T17:00:00+08:00",tag:"進行中"},
+    {name:"杰夫冬日灑雪節",desc:"杰夫冬日模式同獎勵，玩灑雪模式拎冬日獎勵。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中"},
+    {name:"毀滅之日紀行模式",desc:"Path to Doomsday 末日模式，拆哨兵部件拎萬磁王等電影皮膚。",deadline:"2027-01-14T17:00:00+08:00",tag:"進行中"},
+    {name:"Festive Throwback 返場",desc:"節日返場系列延長，商城限時返場皮膚。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
+    {name:"血獵 Blood Hunt",desc:"PvE 血獵模式，刷惡夢難度同成就。更正：遊戲檔案顯示到1月15日，非永久。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
+    {name:"夜行者 Acts",desc:"夜行者 Acts 活動獎勵線。",deadline:"2027-01-15T17:00:00+08:00",tag:"進行中"},
+    {name:"范戴因靈感矩陣（死侍）",desc:"銀河中心服裝店，死侍傳奇皮 Moment Stealer 活動商店兌換。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
+    {name:"惡靈電玩廳",desc:"六款街機小遊戲系列任務，收集印花額外拎400星際幣同稱號。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
+    {name:"Rivals Day",desc:"爭鋒節 Rivals Day 2026 周年慶活動。",deadline:"2027-01-21T17:00:00+08:00",tag:"進行中"},
+    {name:"好運飛鏢冬日三皮",desc:"鋼鐵俠極寒戰甲、白皇后霜華名伶、隱形女曼哈頓初雪，好運飛鏢抽取。",deadline:"2027-01-22T17:00:00+08:00",tag:"進行中"},
+    {name:"Merry Winter Night",desc:"冬日活動獎勵線，包括格爾 Holiday Horror 免費皮。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中"},
+    {name:"毀滅之日事件（夜行者）",desc:"毀滅之日事件免費獎勵線，包括夜行者電影皮。",deadline:"2027-01-28T17:00:00+08:00",tag:"進行中"}
+  ];
+  var UPCOMING=[
+    {name:"鳳凰女黑皇后／潘妮／鐵拳新皮",desc:"鳳凰女「黑皇后 Black Queen」、潘妮·帕克、鐵拳新皮膚商城上架，付費購買。",deadline:"2027-01-01T17:00:00+08:00",tag:"即將上線"},
+    {name:"第12賽季「帝王歸來」",desc:"新賽季開始，末日博士 Doctor Doom 正式參戰，排位重置。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線"},
+    {name:"S12 戰令",desc:"第12賽季戰鬥通行證，隨新賽季上線，免費線有藍幣獎勵。",deadline:"2027-01-08T17:00:00+08:00",tag:"即將上線"}
   ];
   var HERO_INFO={
-    '雷光眼 Cyclops':{role:'決鬥者',skill:'鐳射眼光束、衝擊爆發、近身格擋；大招全屏鐳射掃射。',story:'X 戰警領袖史考特·桑瑪斯，雙眼射出衝擊光束，靠紅寶石眼鏡控制。'},
-    '陸行鯊杰夫 Jeff':{role:'戰略家',skill:'噴水治療、泡泡加速、潛地移動；大招吞下範圍內敵我再吐出。',story:'陸行鯊寶寶，可愛外表下係團隊治療核心。'},
-    '末日博士 Doctor Doom':{role:'第12賽季新英雄（1月8日）',skill:'技能待官方公布，預計魔法加科技混合輸出。',story:'拉托維尼亞君主維克多·馮·杜姆，第12賽季「帝王歸來」主角。'},
-    '蜘蛛俠 Spider-Man':{role:'決鬥者',skill:'蛛絲擺盪、連擊、標記爆發；大招範圍蛛網控制。',story:'彼得·帕克，紐約好鄰居。'},
-    '鋼鐵俠 Iron Man':{role:'決鬥者',skill:'飛行、脈衝炮、飛彈齊射；大招脈衝炮轟擊。',story:'東尼·史達克，復仇者創始成員。'},
-    '鳳凰女 Phoenix':{role:'決鬥者',skill:'鳳凰之力火焰、瞬移、爆發；大招鳳凰降臨。',story:'琴·格蕾，鳳凰之力宿主，黑皇后皮膚即將上架。'}
+    "亞當術士 Adam Warlock":{role:"戰略家",skill:"靈魂連結分擔傷害、復活隊友、宇宙能量輸出。",story:"由科學家「蜂巢」創造嘅人造完美生命，後嚟成為宇宙英雄，持有靈魂寶石，對抗瘋狂泰坦薩諾斯同自己嘅邪惡面 Magus。"},
+    "冬日戰士 Winter Soldier":{role:"決鬥者",skill:"機械臂抓取、衝刺、槍械連擊，大招重置冷卻連殺。",story:"巴奇·巴恩斯，美國隊長二戰戰友，墮崖後被九頭蛇洗腦改造成刺客冬日戰士，後嚟恢復記憶重返正義一方。"},
+    "刀鋒戰士 Blade":{role:"決鬥者",skill:"刀劍近戰、獵槍、吸血回復。",story:"半人半吸血鬼獵人艾瑞克·布魯克斯，母親被吸血鬼咬後生下佢，一生獵殺吸血鬼，係午夜之子成員。"},
+    "夜行者 Nightcrawler":{role:"決鬥者",skill:"瞬移突襲、雙劍連擊。",story:"藍皮膚變種人寇特·華格納，X戰警成員，可以瞬間移動，性格樂觀虔誠，外表似惡魔但內心善良。"},
+    "夜魔俠 Daredevil":{role:"決鬥者",skill:"感知敵人、棍術連擊、飛索機動。",story:"律師麥特·梅鐸，童年意外失明但其他感官超常，夜晚喺地獄廚房以夜魔俠身分打擊犯罪。"},
+    "奇異博士 Doctor Strange":{role:"先鋒",skill:"傳送門、魔法護盾、維山帝之書大招。",story:"外科醫生史蒂芬·史傳奇車禍傷手後拜古一為師，成為至尊法師，守護地球免受多維度威脅。"},
+    "奧創 Ultron":{role:"戰略家",skill:"無人機治療、能量光束、飛行。",story:"由蟻人漢克·皮姆（電影版由鋼鐵俠）創造嘅人工智能，認為人類係威脅，多次試圖滅絕人類，係復仇者大敵。"},
+    "安吉拉 Angela":{role:"先鋒",skill:"長矛衝鋒、飛行、護盾。",story:"阿斯嘉女戰士，雷神同父異母姊姊，嬰兒時被天使國度海文帶走養大，後嚟得知身世。"},
+    "小淘氣 Rogue":{role:"先鋒",skill:"吸收敵人能力、飛行衝撞。",story:"變種人安娜·瑪麗，接觸皮膚可吸收他人記憶同能力，X戰警成員，曾因能力無法同人親密接觸而痛苦。"},
+    "屠神者格爾 Gorr":{role:"決鬥者",skill:"黑死劍、召喚影子生物。",story:"外星人格爾，家人死後對神明絕望，得到共生體黑死劍後立誓屠盡所有神明，曾重創雷神。"},
+    "德古拉 Dracula":{role:"先鋒",skill:"吸血、變蝙蝠、黑暗魔法。",story:"吸血鬼之王，統治吸血鬼國度，曾同刀鋒戰士、午夜之子多次交手，係古老而強大嘅反派。"},
+    "惡魔恐龍 Devil Dinosaur":{role:"先鋒",skill:"撕咬、衝撞、巨型體型壓制。",story:"紅色霸王龍，同月亮男孩喺異世界共生，後嚟嚟到地球，智力高且忠誠。"},
+    "懲罰者 The Punisher":{role:"決鬥者",skill:"多種槍械、煙霧彈、炮台大招。",story:"前海軍陸戰隊員法蘭克·卡索，家人被黑幫殺害後化身懲罰者，以殺止殺打擊罪犯，手段極端。"},
+    "斗篷與匕首 Cloak & Dagger":{role:"戰略家",skill:"黑暗傳送加光匕治療，雙人切換。",story:"泰隆同坦迪，逃家少年被實驗藥物賦予黑暗同光之力，成為拍檔打擊毒品犯罪。"},
+    "星爵 Star-Lord":{role:"決鬥者",skill:"雙槍、噴射飛行、元素彈。",story:"彼得·奎爾，地球男孩被外星掠奪者帶大，後嚟組建銀河守護隊，父親係天神伊戈。"},
+    "暴風女 Storm":{role:"決鬥者",skill:"雷電、颶風、改變天氣增益隊友。",story:"奧蘿羅·門羅，變種人，X戰警領袖之一，可操控天氣，曾係瓦坎達王后。"},
+    "月光騎士 Moon Knight":{role:"決鬥者",skill:"月牙鏢、錨點彈射、召喚孔蘇之手。",story:"僱傭兵馬克·史貝特瀕死被埃及月神孔蘇救活，成為佢嘅代理人，有多重人格。"},
+    "李千歡 Jubilee":{role:"戰略家",skill:"煙花能量、治療光環。",story:"華裔變種人少女，可發射彩色能量煙花，X戰警年輕成員，同金剛狼關係親近。"},
+    "松鼠女 Squirrel Girl":{role:"決鬥者",skill:"松鼠夥伴、彈跳、堅果彈。",story:"多琳·格林，可同松鼠溝通，表面可愛但戰績驚人，曾單挑擊敗多位強大反派。"},
+    "格魯特 Groot":{role:"先鋒",skill:"藤蔓牆、束縛、治療花。",story:"樹人族格魯特，銀河守護隊成員，只識講「I am Groot」，但隊友聽得明佢意思。"},
+    "死侍 Deadpool":{role:"決鬥者",skill:"雙刀雙槍、瞬移、自我回復。",story:"僱傭兵韋德·威爾遜，接受武器X實驗獲得自癒能力但毀容，嘴賤愛打破第四面牆。"},
+    "毒液 Venom":{role:"先鋒",skill:"共生體觸手、衝撞、護盾。",story:"外星共生體附身記者艾迪·布洛克，曾係蜘蛛俠敵人，後嚟成為反英雄「致命守護者」。"},
+    "洛基 Loki":{role:"戰略家",skill:"幻象分身、治療領域、複製敵人大招。",story:"詭計之神，雷神養弟，冰霜巨人後代，時正時邪，擅長幻術同變形。"},
+    "海拉 Hela":{role:"決鬥者",skill:"死亡飛刃、瞬移、召喚亡靈。",story:"死亡女神，奧丁長女，阿斯嘉劊子手，曾被封印，力量來自阿斯嘉本身。"},
+    "潘妮·帕克 Peni Parker":{role:"先鋒",skill:"機甲蜘蛛、蛛網陷阱、地雷。",story:"平行宇宙少女，駕駛父親留下嘅SP//dr機甲，同機甲內嘅放射性蜘蛛心靈連結。"},
+    "火箭浣熊 Rocket Raccoon":{role:"戰略家",skill:"治療彈、復活信標、重生裝置。",story:"基因改造浣熊，銀河守護隊武器專家同工程師，嘴毒但重情義。"},
+    "牌皇 Gambit":{role:"決鬥者",skill:"充能撲克牌、長棍格鬥。",story:"變種人雷米·勒博，新奧爾良盜賊出身，可將動能注入物件令其爆炸，X戰警成員。"},
+    "白狐 White Fox":{role:"戰略家",skill:"九尾狐之力、治療、魅惑。",story:"韓國特工阿米·韓，九尾狐後裔，擁有超常感官同自癒力，係韓國超級英雄。"},
+    "白皇后 Emma Frost":{role:"先鋒",skill:"鑽石形態、精神攻擊、護盾。",story:"變種人艾瑪·弗羅斯特，心靈感應者，可變鑽石形態，曾係地獄火俱樂部白皇后，後加入X戰警。"},
+    "石頭人 The Thing":{role:"先鋒",skill:"重拳、衝撞、減傷。",story:"班·格林，神奇四俠成員，宇宙射線令佢變成岩石巨人，外表粗獷內心溫柔。"},
+    "神奇先生 Mister Fantastic":{role:"決鬥者",skill:"身體伸縮、充氣形態、控制。",story:"里德·理查茲，神奇四俠領袖，天才科學家，身體可任意伸縮變形。"},
+    "秘客 Magik":{role:"決鬥者",skill:"靈魂之劍、傳送門、惡魔形態。",story:"伊莉亞娜·拉斯普廷，鋼人妹妹，變種人加魔法師，統治地獄邊境，持有靈魂之劍。"},
+    "紅兜帽 The Hood":{role:"決鬥者",skill:"雙槍、隱身、惡魔之力。",story:"帕克·羅賓斯，偷到惡魔斗篷獲得隱身同魔力，成為紐約黑幫老大。"},
+    "納摩 Namor":{role:"決鬥者",skill:"三叉戟、飛行、召喚海怪。",story:"亞特蘭提斯國王，半人半亞特蘭提斯人，初代變種人之一，性格高傲，時敵時友。"},
+    "綠巨人 Hulk":{role:"先鋒",skill:"跳躍衝撞、怒氣形態、抓投。",story:"科學家布魯斯·班納受伽馬射線輻射，憤怒時變成綠巨人浩克，力量隨怒氣增長。"},
+    "緋紅女巫 Scarlet Witch":{role:"決鬥者",skill:"混沌魔法、吸血光束、大招全屏爆發。",story:"汪達·馬克西莫夫，混沌魔法使用者，曾改寫現實創造M皇室世界，力量極強但不穩定。"},
+    "美國隊長 Captain America":{role:"先鋒",skill:"盾牌格擋投擲、衝鋒、鼓舞隊友。",story:"史提夫·羅傑斯，二戰超級士兵，注射血清後成為美國隊長，冰封70年後甦醒加入復仇者。"},
+    "艾爾莎·血石 Elsa Bloodstone":{role:"決鬥者",skill:"獵槍、陷阱、怪物獵人裝備。",story:"怪物獵人家族後代，繼承血石獲得超常體能，專獵超自然生物。"},
+    "萬磁王 Magneto":{role:"先鋒",skill:"磁力護盾、金屬投射、大招吸收投射物。",story:"艾瑞克·蘭謝爾，變種人領袖，可操控磁場，經歷大屠殺後主張變種人至上，同X教授亦敵亦友。"},
+    "蜘蛛俠 Spider-Man":{role:"決鬥者",skill:"蛛絲擺盪、連擊、標記爆發，大招蛛網控制。",story:"彼得·帕克被放射性蜘蛛咬後獲得蜘蛛能力，叔叔本之死令佢明白「能力越大，責任越大」，守護紐約。"},
+    "螳螂女 Mantis":{role:"戰略家",skill:"睡眠孢子、治療、加速。",story:"半人半植物外星人，銀河守護隊成員，可感知同影響情緒，令強敵沉睡。"},
+    "金剛狼 Wolverine":{role:"決鬥者",skill:"艾德曼合金爪、自癒、狂怒衝刺。",story:"羅根，變種人，自癒因子加艾德曼骨骼，活過百多年，X戰警成員，性格粗獷重情義。"},
+    "鋼鐵俠 Iron Man":{role:"決鬥者",skill:"飛行、脈衝炮、飛彈齊射。",story:"東尼·史達克，天才發明家兼億萬富翁，被俘後造出鋼鐵戰衣，復仇者創始成員。"},
+    "鐵拳 Iron Fist":{role:"決鬥者",skill:"氣功拳、連擊、治療。",story:"丹尼·蘭德，崑崙武術傳人，擊敗不朽之龍獲得鐵拳之力，紐約街頭英雄。"},
+    "陸行鯊杰夫 Jeff":{role:"戰略家",skill:"噴水治療、泡泡、潛地，大招吞下敵我再吐出。",story:"陸行鯊寶寶，最初由格溫侍收養，可愛但胃口驚人，係漫威人氣吉祥物。"},
+    "隱形女 Invisible Woman":{role:"戰略家",skill:"力場護盾、隱身、治療。",story:"蘇·斯通，神奇四俠成員，可隱身同製造力場，係團隊核心同母親。"},
+    "雪月 Luna Snow":{role:"戰略家",skill:"冰雪治療、滑冰機動、大招雙形態。",story:"韓國K-pop歌手雪希，意外獲得冰雪超能力，邊做偶像邊做英雄。"},
+    "雷光眼 Cyclops":{role:"決鬥者",skill:"鐳射光束、衝擊爆發、格擋，大招全屏鐳射。",story:"史考特·桑瑪斯，X戰警領隊，雙眼射出衝擊光束無法自控，靠紅寶石眼鏡抑制。"},
+    "雷神 Thor":{role:"先鋒",skill:"雷神之錘、雷電、覺醒形態。",story:"奧丁之子，阿斯嘉王子，持有妙爾尼爾，復仇者創始成員，曾被放逐地球學謙遜。"},
+    "霹靂火 Human Torch":{role:"決鬥者",skill:"火焰飛行、火球、火牆。",story:"強尼·斯通，神奇四俠成員，可全身燃燒飛行，性格衝動愛出風頭。"},
+    "靈蝶 Psylocke":{role:"決鬥者",skill:"靈能刀、瞬移、隱身突襲。",story:"貝琪·布拉多克，變種人心靈感應者，靈魂曾轉入日本忍者身體，X戰警成員。"},
+    "鳳凰女 Phoenix":{role:"決鬥者",skill:"鳳凰火焰、瞬移、爆發。",story:"琴·格蕾，變種人心靈感應者，鳳凰之力宿主，曾化身黑鳳凰造成巨大破壞。"},
+    "鷹眼 Hawkeye":{role:"決鬥者",skill:"弓箭狙擊、特殊箭頭、近戰刀。",story:"克林特·巴頓，神箭手，復仇者成員，無超能力靠精準箭術同戰術。"},
+    "黑寡婦 Black Widow":{role:"決鬥者",skill:"狙擊槍、電擊寡婦螫、踢擊。",story:"娜塔莎·羅曼諾夫，前蘇聯紅房特工，後加入神盾局同復仇者，格鬥同諜報專家。"},
+    "黑豹 Black Panther":{role:"決鬥者",skill:"振金爪、衝刺、標記刷新。",story:"帝查拉，瓦坎達國王，服用心形草獲得超常體能，穿振金戰衣守護國家。"},
+    "黑貓 Black Cat":{role:"決鬥者",skill:"爪擊、幸運能力、盜賊機動。",story:"費莉西亞·哈迪，珠寶大盜，同蜘蛛俠亦敵亦友，擁有帶來厄運嘅能力。"},
+    '末日博士 Doctor Doom':{role:'第12賽季新英雄（1月8日）',skill:'技能待官方公布，預計魔法加科技混合輸出。',story:'維克多·馮·杜姆，拉托維尼亞君主，天才科學家兼魔法師，神奇四俠宿敵，認為只有自己統治世界先有和平。'}
   };
   function card(e,badge){var ms=e.deadline?new Date(e.deadline)-new Date():null;return '<article class="event-card'+(ms!==null&&ms<=0?' expired':'')+'"><span class="watch-badge">'+badge+'</span><h3>'+esc(e.hero||e.name)+'</h3><p>'+esc(e.skin||e.desc)+'</p>'+(e.deadline?'<p class="countdown" data-deadline="'+e.deadline+'">'+fmt(ms)+'</p><p class="muted-text">截止：'+e.deadline.slice(0,10)+'（北京時間）</p>':'<p class="countdown">永久開放</p>')+(e.how?'<p class="muted-text">'+esc(e.how)+'</p>':'')+'</article>'}
-  function renderActivities(){document.getElementById('activityList').innerHTML=ACTIVITIES.map(function(e){return card(e,e.tag)}).join('')}
+  function renderActivities(){document.getElementById('activityList').innerHTML=ACTIVITIES.map(function(e){return card(e,e.tag)}).join('');var u=document.getElementById('upcomingList');if(u)u.innerHTML=UPCOMING.map(function(e){return card(e,e.tag)}).join('')}
   function renderHeroes(){
     var counts={};loadEntries().forEach(function(e){counts[e.hero]=(counts[e.hero]||0)+1});
     var names=Object.keys(counts).sort();
@@ -3009,7 +3078,7 @@ dialog.modal-small {
     }).join('');
     document.querySelectorAll('[data-hero]').forEach(function(b){b.addEventListener('click',function(){
       var n=b.dataset.hero,info=HERO_INFO[n]||{role:'待補充',skill:'技能介紹待補充。',story:'背景故事待補充。'};
-      document.getElementById('heroDetail').innerHTML='<div class="hero-detail"><h3>'+esc(n)+'</h3><p><span class="watch-badge">'+esc(info.role)+'</span></p><p><strong>技能：</strong>'+esc(info.skill)+'</p><p><strong>背景：</strong>'+esc(info.story)+'</p></div>';
+      document.getElementById('heroDetail').innerHTML='<div class="hero-detail"><h3>'+esc(n)+'</h3><p><span class="watch-badge">'+esc(info.role)+'</span></p><p><strong>技能：</strong>'+esc(info.skill)+'</p><p><strong>漫威原作背景：</strong>'+esc(info.story)+'</p></div>';
       window.scrollTo({top:0,behavior:'smooth'});
     })});
   }
